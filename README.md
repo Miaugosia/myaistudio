@@ -30,6 +30,11 @@ Właściciel firmy wpisuje swoją branżę (np. *fryzjer*, *pizzeria*, *hydrauli
 
 <img src="zrzuty/branza.png" alt="Wyszukiwarka branż" width="100%">
 
+### 🧮 Kalkulator oszczędności
+Właściciel ustawia suwakami, ile ma dziennie wiadomości i telefonów, ile wizyt umawia i ile warta jest jego godzina. Od razu widzi, ile godzin i pieniędzy odzyska w miesiącu i w roku. Jednym kliknięciem wysyła wynik na WhatsApp. Waluta zmienia się razem z językiem (zł / €).
+
+<img src="zrzuty/kalkulator.png" alt="Kalkulator oszczędności" width="100%">
+
 ### 💬 Kontakt bez szukania
 Zielony przycisk WhatsApp jest widoczny na całej stronie. Okienko z gotową wiadomością otwiera się samo (raz na wizytę, i nie wtedy, gdy ktoś rozmawia z asystentem). Obok są przyciski „Zadzwoń” i e-mail.
 
@@ -66,7 +71,7 @@ Zwykła strona statyczna: bez serwera, bez bibliotek, bez instalowania czegokolw
 
 | Plik | Co robi |
 |---|---|
-| `index.html` | cała strona: wygląd (CSS), teksty w 3 językach, wyszukiwarka branż, czat z asystentem |
+| `index.html` | cała strona: wygląd (CSS), teksty w 3 językach, wyszukiwarka branż, kalkulator, czat z asystentem |
 | `czasteczki.js` | animacja logo ze świecących punktów (canvas) |
 | `zrzuty/` | zrzuty ekranu do tego opisu i obrazek podglądu linku |
 

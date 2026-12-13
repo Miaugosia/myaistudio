@@ -125,6 +125,27 @@
   .miss { padding:22px; border-radius:20px; background:var(--glass); border:1px solid var(--line); margin-bottom:16px }
   .miss b { color:var(--cyan) }
 
+  /* kalkulator oszczędności */
+  .calc { display:grid; grid-template-columns:1.05fr 1fr; gap:22px; align-items:stretch }
+  .cin, .cout { border-radius:26px; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(10px); padding:28px }
+  .row { margin-bottom:22px } .row:last-child { margin-bottom:0 }
+  .row label { display:flex; justify-content:space-between; gap:12px; font-size:15px; margin-bottom:10px } .row label b { color:var(--cyan); font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums }
+  .row input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:99px; outline:0; cursor:pointer; background:linear-gradient(90deg,var(--cyan) 0 var(--p,50%), #ffffff1f var(--p,50%) 100%) }
+  .row input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:#e6fbff; border:4px solid var(--cyan); box-shadow:0 0 16px #3ff5e199 }
+  .row input[type=range]::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:#e6fbff; border:4px solid var(--cyan); box-shadow:0 0 16px #3ff5e199 }
+  .row input[type=range]:focus-visible::-webkit-slider-thumb { outline:3px solid #fff }
+  .cout { display:flex; flex-direction:column; gap:18px; background:linear-gradient(160deg,#3ff5e11a,#8a7dff14); border-color:#3ff5e155; box-shadow:0 0 60px #3ff5e11a }
+  .big { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+  .big div { padding:16px 18px; border-radius:18px; background:#02131c88; border:1px solid var(--line) }
+  .big small { display:block; color:var(--muted); font-size:13px } .big b { display:block; font-size:clamp(28px,3.4vw,40px); font-weight:300; color:var(--cyan); line-height:1.15; font-variant-numeric:tabular-nums; text-shadow:0 0 24px #3ff5e166 }
+  .big .yr { grid-column:1/-1 } .big .yr b { font-size:clamp(34px,4.6vw,54px); font-weight:600; background:linear-gradient(90deg,var(--cyan),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none }
+  .bars { display:grid; gap:10px } .bar { display:grid; grid-template-columns:110px 1fr 96px; align-items:center; gap:10px; font-size:13.5px; color:var(--muted) }
+  .bar i { display:block; height:12px; border-radius:99px; background:#ffffff26; transition:width .5s cubic-bezier(.2,.8,.2,1) } .bar.after i { background:linear-gradient(90deg,var(--cyan),var(--violet)) }
+  .bar span:last-child { text-align:right; color:var(--txt); font-variant-numeric:tabular-nums }
+  .days { margin:0; font-size:16px } .days b { color:var(--cyan) }
+  .note { margin:0; font-size:12.5px; color:var(--muted) }
+  .cout .cbtn { align-self:flex-start }
+
   .end { min-height:90vh; display:grid; place-items:center; text-align:center; padding:60px 16px }
   .end h2 { font-size:clamp(40px,6vw,84px); letter-spacing:-2px; line-height:1.02; margin:0 0 20px }
   .end h2 span { color:var(--cyan); text-shadow:0 0 30px #3ff5e199 }
@@ -155,7 +176,8 @@
     nav { padding:12px 16px } .navr .btn { display:none }
     .hero { padding:110px 16px 40px; min-height:80vh } .hero .lead { font-size:18px }
     section.layer { padding:80px 16px 60px }
-    .chatwrap, .fears, .jobs, .ideas { grid-template-columns:1fr }
+    .chatwrap, .fears, .jobs, .ideas, .calc { grid-template-columns:1fr }
+    .cin, .cout { padding:20px } .bar { grid-template-columns:92px 1fr 86px }
     #niche { font-size:16px } .fbox { padding-left:14px } .total { text-align:left }
     .phone { padding:14px; border-radius:28px }
   }
@@ -210,6 +232,37 @@
       </div>
       <div class="pop" id="pop"></div>
       <div id="res" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="layer" id="kalkulator" style="padding-top:40px">
+    <div class="rv">
+      <div class="m" data-i="kM">Kalkulator</div>
+      <h2 data-i="kH">Ile czasu i pieniędzy oszczędzisz?</h2>
+      <p class="sub" data-i="kS">Przesuń suwaki tak, jak wygląda Twój zwykły dzień.<br>Wynik zmienia się od razu.</p>
+    </div>
+    <div class="calc rv">
+      <div class="cin">
+        <div class="row"><label for="k1"><span data-i="k1">Wiadomości od klientów dziennie</span><b id="k1v"></b></label><input type="range" id="k1" min="0" max="100" step="1" value="20"></div>
+        <div class="row"><label for="k2"><span data-i="k2">Telefony dziennie</span><b id="k2v"></b></label><input type="range" id="k2" min="0" max="50" step="1" value="8"></div>
+        <div class="row"><label for="k3"><span data-i="k3">Wizyty do umówienia w tygodniu</span><b id="k3v"></b></label><input type="range" id="k3" min="0" max="120" step="1" value="25"></div>
+        <div class="row"><label for="k4"><span data-i="k4">Godziny na maile i dokumenty w tygodniu</span><b id="k4v"></b></label><input type="range" id="k4" min="0" max="20" step="1" value="4"></div>
+        <div class="row"><label for="k5"><span data-i="k5">Ile jest warta Twoja godzina pracy</span><b id="k5v"></b></label><input type="range" id="k5" min="10" max="300" step="5" value="80"></div>
+      </div>
+      <div class="cout" aria-live="polite">
+        <div class="big">
+          <div><small data-i="kR1">odzyskany czas w miesiącu</small><b id="kH">0 h</b></div>
+          <div><small data-i="kR2">oszczędność w miesiącu</small><b id="kMo">0</b></div>
+          <div class="yr"><small data-i="kR3">w ciągu roku to</small><b id="kYr">0</b></div>
+        </div>
+        <div class="bars">
+          <div class="bar"><span data-i="kB1">teraz</span><i id="kBa"></i><span id="kBav"></span></div>
+          <div class="bar after"><span data-i="kB2">z asystentem</span><i id="kBb"></i><span id="kBbv"></span></div>
+        </div>
+        <p class="days" id="kDays"></p>
+        <a class="cbtn wa" id="kWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg><span data-i="kCta">Chcę odzyskać ten czas</span></a>
+        <p class="note" data-i="kNote">Szacunek orientacyjny. Zakłada, że asystent przejmuje większość powtarzalnych czynności (60–80%).</p>
+      </div>
     </div>
   </section>
 
@@ -302,6 +355,13 @@ const T = {
       ['„Nie mam czasu na wdrożenie”', 'Wystarczy jedna rozmowa.', 'Około 15 minut na początek, resztę przygotowuję samodzielnie. Pierwsza wersja działa zwykle po tygodniu.'],
       ['„Moi klienci mówią w różnych językach”', 'To żaden problem.', 'Asystent obsługuje polski, hiszpański, angielski i wiele innych języków. Sama prowadzę firmę w Hiszpanii.'] ],
     eH: 'Porozmawiajmy<br><span>o Twojej firmie.</span>', eP: 'Nazywam się Gosia i pomagam firmom oszczędzać czas dzięki AI.<br>Opisz, co zajmuje Ci najwięcej czasu, a odpowiem z konkretną propozycją.',
+    kM: 'Kalkulator', kH: 'Ile czasu i pieniędzy oszczędzisz?', kS: 'Przesuń suwaki tak, jak wygląda Twój zwykły dzień.<br>Wynik zmienia się od razu.',
+    k1: 'Wiadomości od klientów dziennie', k2: 'Telefony dziennie', k3: 'Wizyty do umówienia w tygodniu', k4: 'Godziny na maile i dokumenty w tygodniu', k5: 'Ile jest warta Twoja godzina pracy',
+    kR1: 'odzyskany czas w miesiącu', kR2: 'oszczędność w miesiącu', kR3: 'w ciągu roku to', kB1: 'teraz', kB2: 'z asystentem', perWk: 'h / tydz.',
+    kDays: d => `To <b>${d} dni roboczych</b> w roku, które możesz poświęcić na klientów, rozwój firmy albo odpoczynek.`,
+    kCta: 'Chcę odzyskać ten czas', kNote: 'Szacunek orientacyjny. Zakłada, że asystent przejmuje większość powtarzalnych czynności (60–80%).',
+    kMsg: (h, m) => `Dzień dobry! Kalkulator na stronie pokazał, że mogę odzyskać ok. ${h} h miesięcznie (${m}). Chcę porozmawiać o asystencie AI dla mojej firmy.`,
+    cur: { pre: '', post: ' zł', rate: 1, def: 80, max: 300, step: 5 },
     kWa: 'Napisz na WhatsApp', kTel: 'Zadzwoń', wTime: 'zwykle odpowiadam w ciągu godziny', wMsg: 'Dzień dobry! Chętnie pomogę.<br>Napisz, czym zajmuje się Twoja firma i co zabiera Ci najwięcej czasu.',
     wText: 'Dzień dobry, chcę porozmawiać o asystencie AI dla mojej firmy.', wSend: 'Wyślij na WhatsApp',
   },
@@ -332,6 +392,13 @@ const T = {
       ['«No tengo tiempo para implementarlo»', 'Basta con una conversación.', 'Unos 15 minutos para empezar; el resto lo preparo yo. La primera versión suele funcionar en una semana.'],
       ['«Mis clientes hablan distintos idiomas»', 'No es ningún problema.', 'El asistente atiende en polaco, español, inglés y muchos otros idiomas. Yo misma tengo una empresa en España.'] ],
     eH: 'Hablemos<br><span>de tu empresa.</span>', eP: 'Me llamo Gosia y ayudo a las empresas a ahorrar tiempo con la IA.<br>Cuéntame qué te quita más tiempo y te responderé con una propuesta concreta.',
+    kM: 'Calculadora', kH: '¿Cuánto tiempo y dinero puedes ahorrar?', kS: 'Mueve los controles según cómo es un día normal en tu empresa.<br>El resultado cambia al momento.',
+    k1: 'Mensajes de clientes al día', k2: 'Llamadas al día', k3: 'Citas que gestionar a la semana', k4: 'Horas de correo y papeleo a la semana', k5: 'Cuánto vale tu hora de trabajo',
+    kR1: 'tiempo recuperado al mes', kR2: 'ahorro al mes', kR3: 'en un año son', kB1: 'ahora', kB2: 'con asistente', perWk: 'h / sem.',
+    kDays: d => `Son <b>${d} días laborables</b> al año para tus clientes, para hacer crecer tu negocio o para descansar.`,
+    kCta: 'Quiero recuperar ese tiempo', kNote: 'Cálculo orientativo. Supone que el asistente se encarga de la mayor parte de las tareas repetitivas (60–80%).',
+    kMsg: (h, m) => `¡Hola! He usado la calculadora de tu web: puedo recuperar unas ${h} h al mes (${m}). Me gustaría hablar sobre un asistente de IA para mi empresa.`,
+    cur: { pre: '', post: ' €', rate: 1, def: 25, max: 100, step: 1 },
     kWa: 'Escríbeme por WhatsApp', kTel: 'Llamar', wTime: 'suelo responder en menos de una hora', wMsg: '¡Hola! Estaré encantada de ayudarte.<br>Cuéntame a qué se dedica tu empresa y qué te quita más tiempo.',
     wText: 'Hola, me gustaría hablar sobre un asistente de IA para mi empresa.', wSend: 'Enviar por WhatsApp',
   },
@@ -362,6 +429,13 @@ const T = {
       ['“I don’t have time for setup”', 'One conversation is enough.', 'About 15 minutes to start, I prepare the rest myself. The first version usually runs within a week.'],
       ['“My clients speak different languages”', 'Not a problem at all.', 'The assistant handles Polish, Spanish, English and many other languages. I run a business in Spain myself.'] ],
     eH: 'Let’s talk<br><span>about your business.</span>', eP: 'I’m Gosia and I help businesses save time with AI.<br>Tell me what takes up most of your time and I’ll reply with a concrete proposal.',
+    kM: 'Calculator', kH: 'How much time and money could you save?', kS: 'Move the sliders to match a normal day in your business.<br>The result updates instantly.',
+    k1: 'Client messages per day', k2: 'Phone calls per day', k3: 'Appointments to arrange per week', k4: 'Hours on email and paperwork per week', k5: 'What your working hour is worth',
+    kR1: 'time won back per month', kR2: 'saved per month', kR3: 'over a year that’s', kB1: 'now', kB2: 'with assistant', perWk: 'h / week',
+    kDays: d => `That’s <b>${d} working days</b> a year you can spend on clients, growing your business or resting.`,
+    kCta: 'I want that time back', kNote: 'Rough estimate. Assumes the assistant takes over most repetitive tasks (60–80%).',
+    kMsg: (h, m) => `Hello! I used the calculator on your website: I could win back about ${h} h a month (${m}). I’d like to talk about an AI assistant for my business.`,
+    cur: { pre: '€', post: '', rate: 1, def: 25, max: 100, step: 1 },
     kWa: 'Message me on WhatsApp', kTel: 'Call', wTime: 'I usually reply within an hour', wMsg: 'Hello! Happy to help.<br>Tell me what your business does and what takes up most of your time.',
     wText: 'Hello, I’d like to talk about an AI assistant for my business.', wSend: 'Send on WhatsApp',
   },
@@ -680,6 +754,38 @@ new IntersectionObserver(es => { chatVis = es[0].isIntersecting; }, { threshold:
 function autoWa() { if (seen || chatUsed || waPop.classList.contains('open')) return; if (chatVis) { setTimeout(autoWa, 4000); return; } waOpen(true); }
 setTimeout(autoWa, 10000);
 
+/* --- kalkulator oszczędności ---
+   minuty na jedną czynność i jaką część przejmuje asystent:
+   wiadomość 3 min (80%), telefon 4 min (70%), wizyta 5 min (80%), maile i dokumenty (60%) */
+const K = ['k1', 'k2', 'k3', 'k4', 'k5'].map(id => document.getElementById(id));
+const DAYS = 22, WEEKS = 4.33;
+const fmt = n => Math.round(n).toLocaleString(lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'pl-PL');
+const money = n => { const c = t('cur'); return c.pre + fmt(n) + c.post; };
+function calc() {
+  const [msg, tel, wiz, doc, rate] = K.map(i => +i.value);
+  const before = msg * DAYS * 3 + tel * DAYS * 4 + wiz * WEEKS * 5 + doc * WEEKS * 60;            // minuty w miesiącu
+  const saved = msg * DAYS * 3 * .8 + tel * DAYS * 4 * .7 + wiz * WEEKS * 5 * .8 + doc * WEEKS * 60 * .6;
+  const h = saved / 60, perMonth = h * rate;
+  K.forEach(i => i.style.setProperty('--p', (i.value - i.min) / (i.max - i.min) * 100 + '%'));
+  document.getElementById('k1v').textContent = msg; document.getElementById('k2v').textContent = tel; document.getElementById('k3v').textContent = wiz;
+  document.getElementById('k4v').textContent = doc + ' h'; document.getElementById('k5v').textContent = money(rate);
+  document.getElementById('kH').textContent = fmt(h) + ' h';
+  document.getElementById('kMo').textContent = money(perMonth);
+  document.getElementById('kYr').textContent = money(perMonth * 12);
+  const wb = before / 60 / WEEKS, wa = (before - saved) / 60 / WEEKS, mx = Math.max(wb, 1);
+  document.getElementById('kBa').style.width = wb / mx * 100 + '%'; document.getElementById('kBb').style.width = wa / mx * 100 + '%';
+  const dec = v => v.toFixed(1).replace('.', lang === 'en' ? '.' : ',') + ' ' + t('perWk'); document.getElementById('kBav').textContent = dec(wb); document.getElementById('kBbv').textContent = dec(wa);
+  document.getElementById('kDays').innerHTML = t('kDays')(fmt(h * 12 / 8));
+  document.getElementById('kWa').href = waLink(t('kMsg')(fmt(h), money(perMonth) + (lang === 'pl' ? ' miesięcznie' : lang === 'es' ? ' al mes' : ' a month')));
+}
+K.forEach(i => i.addEventListener('input', calc));
+let curLang = null;
+function calcLang() {
+  const c = t('cur'), r = K[4];
+  if (curLang !== null) { const prev = T[curLang].cur; if (prev.post !== c.post || prev.pre !== c.pre) r.value = c.def; }
+  r.max = c.max; r.step = c.step; if (curLang === null) r.value = c.def; curLang = lang; calc();
+}
+
 /* --- wątpliwości (karty z odpowiedziami) --- */
 function fears() {
   document.getElementById('fears').innerHTML = t('fears').map((f, k) => `<div class="fear" tabindex="0"><div class="q"><div class="e">0${k + 1}</div><h3>${f[0]}</h3></div><div class="a"><b>${f[1]}</b><p>${f[2]}</p></div><small>${t('fShow')}</small></div>`).join('');
@@ -770,7 +876,7 @@ function applyLang(l, anim) {
     niche.placeholder = t('bPh'); niche.setAttribute('aria-label', t('bAria')); askIn.placeholder = t('aPh');
     waIn.value = t('wText'); setSend();
     document.querySelectorAll('[data-k="wa"]').forEach(a => a.href = waLink(t('wText')));
-    chips(); fears(); chatReset();
+    chips(); fears(); chatReset(); calcLang();
     if (niche.value) { pop.querySelectorAll('button').forEach(z => z.classList.remove('on')); render(niche.value, true); }
     sieroty(document.body); document.body.classList.remove('swap');
   };
