@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my.ai studio · Asystenci AI dla firm</title>
+<meta name="description" content="Gosia · my.ai studio: asystenci AI dla firm z każdej branży. Prosto i bez technicznego żargonu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --cyan:#3ff5e1; --violet:#8a7dff; --txt:#e6fbff; --muted:#8fb3bf; --glass:#ffffff0d; --line:#ffffff1f }
+  * { box-sizing:border-box } html, body { overflow-x:clip } html { scroll-behavior:smooth }
+  body { margin:0; color:var(--txt); font-family:Sora, sans-serif; line-height:1.6; background:#020c14 }
+  #sea { position:fixed; inset:0; z-index:-1; background:radial-gradient(60vw 50vh at 85% 10%, #3ff5e11c, transparent 70%), radial-gradient(50vw 50vh at 5% 60%, #8a7dff18, transparent 70%), linear-gradient(#073f55, #04263a 40%, #020c14 100%) }
+  #plankton { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none }
+  a { color:inherit; text-decoration:none }
+  nav { position:fixed; inset:0 0 auto; display:flex; justify-content:space-between; align-items:center; padding:14px 40px; z-index:10; background:#041a26b3; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid #ffffff12 }
+  .logo { font-weight:800; font-size:22px } .logo b { color:var(--cyan) }
+  .btn { display:inline-block; padding:12px 24px; border-radius:99px; background:#3ff5e11a; border:1px solid #3ff5e166; color:var(--cyan); font-weight:600; backdrop-filter:blur(8px); transition:.3s; cursor:pointer; font:inherit; font-weight:600 }
+  .btn:hover { background:var(--cyan); color:#02131c; box-shadow:0 0 30px #3ff5e1 }
+  .btn.full { background:var(--cyan); color:#02131c }
+  main { position:relative; z-index:1 }
+
+  .hero { min-height:92vh; display:grid; place-items:center; text-align:center; padding:120px 40px 60px; max-width:1100px; margin:0 auto }
+  .hero .lead { margin:0 auto 34px; max-width:720px; font-size:21px } .hero .cta2 { justify-content:center }
+  .hero h1 { margin:22px 0 24px }
+  #logo { display:block; width:min(820px, 92vw); height:min(27vh, 240px); margin:0 auto; cursor:crosshair }
+  .studio { margin:-14px 0 22px; font-size:15px; font-weight:600; letter-spacing:.9em; padding-left:.9em; text-transform:uppercase; color:var(--cyan); text-shadow:0 0 18px #3ff5e188 }
+  .logo .st { font-size:13px; font-weight:400; letter-spacing:2px; color:var(--muted); margin-left:4px }
+  .cta2 { display:flex; gap:12px; flex-wrap:wrap }
+  .badge { display:inline-block; padding:7px 16px; border-radius:99px; border:1px solid var(--line); background:var(--glass); font-size:14px; backdrop-filter:blur(6px) }
+  h1 { font-size:clamp(42px,6vw,86px); line-height:1.02; letter-spacing:-2px; margin:18px 0 22px; font-weight:800 }
+  h1 span { background:linear-gradient(90deg,var(--cyan),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent }
+  h1, h2, h3, h4, .badge { text-wrap:balance }
+  p, .lead, .sub, small, .msg { text-wrap:pretty }
+  .lead { font-size:19px; color:var(--muted); max-width:540px; margin:0 0 30px }
+
+  section.layer { max-width:1200px; margin:0 auto; padding:110px 40px 90px }
+  .m { font-size:13px; letter-spacing:3px; color:var(--cyan); text-transform:uppercase; margin-bottom:10px }
+  h2 { font-size:clamp(32px,4.2vw,56px); line-height:1.06; letter-spacing:-1px; margin:0 0 12px; font-weight:800 }
+  .sub { font-size:18px; color:var(--muted); max-width:760px; margin:0 0 40px }
+  .rv { opacity:0; transform:translateY(40px); transition:1s cubic-bezier(.2,.8,.2,1) } .rv.in { opacity:1; transform:none }
+
+  /* czat */
+  .chatwrap { display:grid; grid-template-columns:1fr 420px; gap:50px; align-items:center }
+  .phone { background:#03202ecc; border:1px solid var(--line); border-radius:34px; padding:18px; backdrop-filter:blur(12px); box-shadow:0 0 60px #3ff5e122; width:100%; max-width:420px; justify-self:center }
+  .phone .top { display:flex; align-items:center; gap:10px; padding:4px 6px 14px; border-bottom:1px dashed var(--line) }
+  .phone .av { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--violet)); display:grid; place-items:center; font-size:20px }
+  .phone .top b { display:block } .phone .top small { color:var(--cyan) }
+  .msgs { height:290px; overflow-y:auto; padding:14px 4px; display:flex; flex-direction:column; gap:10px }
+  .msg { max-width:84%; padding:10px 14px; border-radius:18px; font-size:15px; animation:pop .4s cubic-bezier(.3,1.6,.5,1) } @keyframes pop { from { transform:scale(.5); opacity:0 } }
+  .msg.me { align-self:flex-end; background:var(--cyan); color:#02131c; border-bottom-right-radius:5px } .msg.ai { background:#ffffff14; border-bottom-left-radius:5px }
+  .dots span { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--muted); margin:0 2px; animation:jump 1s infinite } .dots span:nth-child(2) { animation-delay:.15s } .dots span:nth-child(3) { animation-delay:.3s } @keyframes jump { 30% { transform:translateY(-5px) } }
+  .qs { display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px dashed var(--line) }
+  .qs button { font:inherit; font-size:14px; color:var(--txt); border:1px solid #3ff5e155; background:#3ff5e112; padding:8px 14px; border-radius:99px; cursor:pointer; transition:.2s } .qs button:hover { background:#3ff5e133 } .qs button:disabled { opacity:.35; cursor:default }
+
+  /* strachy */
+  .fears { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+  .fear { border-radius:24px; padding:28px; position:relative; cursor:pointer; min-height:210px; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(8px); transition:transform .3s, border-color .3s, box-shadow .3s }
+  .fear:hover { transform:translateY(-4px); border-color:#3ff5e166; box-shadow:0 0 30px #3ff5e122 }
+  .fear .q, .fear .a { transition:opacity .35s, transform .35s } .fear { display:grid; grid-template-rows:1fr auto } .fear .q, .fear .a { grid-area:1/1 } .fear .a { opacity:0; transform:translateY(14px) }
+  .fear.open { border-color:var(--cyan) } .fear.open .q { opacity:0; transform:translateY(-14px) } .fear.open .a { opacity:1; transform:none }
+  .fear .e { font-size:13px; letter-spacing:2px; color:var(--cyan) } .fear h3 { font-size:20px; margin:8px 0 0; font-weight:600 } .fear small { margin-top:18px; color:var(--muted) }
+  .fear .a p { margin:0; font-size:16px; color:var(--muted) } .fear .a b { display:block; font-size:21px; margin-bottom:8px; color:var(--cyan) }
+
+  /* co robię */
+  .jobs { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+  .job { padding:26px; border-radius:24px; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(8px) }
+  .job .e { font-size:13px; letter-spacing:2px; color:var(--cyan) } .job h3 { margin:10px 0 6px; font-size:20px } .job p { margin:0; color:var(--muted); font-size:16px }
+  .for { margin-top:26px; display:flex; flex-wrap:wrap; gap:10px } .for span { padding:8px 16px; border-radius:99px; border:1px solid var(--line); background:var(--glass); font-size:14px }
+
+  /* wyszukiwarka branży */
+  .finder { max-width:980px }
+  .fbox { display:flex; align-items:center; gap:12px; padding:6px 8px 6px 20px; border-radius:99px; background:#03202ecc; border:1px solid #3ff5e166; box-shadow:0 0 40px #3ff5e11f; backdrop-filter:blur(10px) }
+  .fbox:focus-within { border-color:var(--cyan); box-shadow:0 0 50px #3ff5e144 }
+  .fi { font-size:20px }
+  #niche { flex:1; min-width:0; background:none; border:0; outline:0; color:var(--txt); font:400 19px Sora, sans-serif; padding:14px 0 }
+  #niche::placeholder { color:#8fb3bf99 }
+  .pop { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 26px }
+  .pop button { font:inherit; font-size:14px; color:var(--txt); border:1px solid var(--line); background:var(--glass); padding:7px 14px; border-radius:99px; cursor:pointer; transition:.2s }
+  .pop button.on { border-color:var(--cyan); background:#3ff5e11f; color:var(--cyan) }
+  @media (hover:hover) { .pop button:hover { border-color:var(--cyan); background:#3ff5e11f; color:var(--cyan) } }
+  .rhead { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:16px }
+  .rhead h3 { margin:0; font-size:24px } .rhead p { margin:4px 0 0; color:var(--muted); font-size:15px }
+  .total { text-align:right } .total b { display:block; font-size:34px; font-weight:300; color:var(--cyan); line-height:1.1 } .total small { color:var(--muted); font-size:13px }
+  .ideas { display:grid; grid-template-columns:repeat(2,1fr); gap:14px }
+  .idea { position:relative; display:flex; gap:14px; text-align:left; padding:20px 20px 20px 18px; border-radius:20px; background:var(--glass); border:1px solid var(--line); color:var(--txt); font:inherit; cursor:pointer; backdrop-filter:blur(8px); transition:.25s; animation:rise .5s both }
+  @keyframes rise { from { opacity:0; transform:translateY(18px) } }
+  .idea:hover { border-color:#3ff5e166 }
+  .idea .e { font-size:28px; line-height:1 }
+  .idea h4 { margin:0 0 4px; font-size:17px; padding-right:28px } .idea p { margin:0; color:var(--muted); font-size:14.5px; line-height:1.5 }
+  .idea .h { display:inline-block; margin-top:8px; font-size:12.5px; color:var(--cyan); letter-spacing:.5px }
+  .idea .ck { position:absolute; top:16px; right:16px; width:22px; height:22px; border-radius:7px; border:1.5px solid #ffffff44; display:grid; place-items:center; font-size:13px; color:#02131c; transition:.2s }
+  .idea.on { border-color:var(--cyan); background:#3ff5e114; box-shadow:0 0 30px #3ff5e11c } .idea.on .ck { background:var(--cyan); border-color:var(--cyan) }
+  .rfoot { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:20px; padding:18px 20px; border-radius:20px; border:1px dashed #3ff5e155 }
+  .rfoot p { margin:0; color:var(--muted); font-size:15px } .rfoot p b { color:var(--txt) }
+  .miss { padding:22px; border-radius:20px; background:var(--glass); border:1px solid var(--line); margin-bottom:16px }
+  .miss b { color:var(--cyan) }
+
+  .end { min-height:90vh; display:grid; place-items:center; text-align:center; padding:60px 16px }
+  .end h2 { font-size:clamp(40px,6vw,84px); letter-spacing:-2px; line-height:1.02; margin:0 0 20px }
+  .end h2 span { color:var(--cyan); text-shadow:0 0 30px #3ff5e199 }
+  /* kontakt: przyciski i pływające okienko WhatsApp */
+  .contacts { display:flex; gap:12px; justify-content:center; flex-wrap:wrap }
+  .cbtn { display:inline-flex; align-items:center; gap:10px; padding:13px 22px; border-radius:99px; font-weight:600; border:1px solid #3ff5e166; background:#3ff5e11a; color:var(--cyan); transition:.25s }
+  .cbtn svg { width:20px; height:20px } .cbtn:hover { background:var(--cyan); color:#02131c; box-shadow:0 0 30px #3ff5e1aa }
+  .cbtn.wa { background:#25d366; border-color:#25d366; color:#04140b } .cbtn.wa:hover { background:#3be57a; box-shadow:0 0 30px #25d36699; color:#04140b }
+  .wa-fab { position:fixed; right:22px; bottom:22px; z-index:30; width:62px; height:62px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; background:#25d366; color:#04140b; box-shadow:0 8px 30px #0008, 0 0 0 0 #25d36699; animation:ring 2.8s infinite }
+  .wa-fab svg { width:32px; height:32px } .wa-fab:hover { transform:scale(1.06) }
+  .wa-fab .dot { position:absolute; top:4px; right:4px; width:14px; height:14px; border-radius:50%; background:#ff4d6d; border:2px solid #020c14 }
+  @keyframes ring { 0% { box-shadow:0 8px 30px #0008, 0 0 0 0 #25d36699 } 70% { box-shadow:0 8px 30px #0008, 0 0 0 16px #25d36600 } 100% { box-shadow:0 8px 30px #0008, 0 0 0 0 #25d36600 } }
+  .wa-pop { position:fixed; right:22px; bottom:98px; z-index:30; width:340px; max-width:calc(100vw - 32px); border-radius:22px; overflow:hidden; background:#03202ef2; border:1px solid var(--line); backdrop-filter:blur(14px); box-shadow:0 20px 60px #000a; transform-origin:bottom right; transform:scale(.85) translateY(20px); opacity:0; pointer-events:none; transition:.35s cubic-bezier(.2,.9,.3,1.2) }
+  .wa-pop.open { transform:none; opacity:1; pointer-events:auto }
+  .wa-head { display:flex; align-items:center; gap:12px; padding:14px 16px; background:#25d3661f; border-bottom:1px solid var(--line) }
+  .wa-head .av { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#02131c; background:linear-gradient(135deg,var(--cyan),var(--violet)); position:relative }
+  .wa-head .av::after { content:''; position:absolute; right:0; bottom:1px; width:11px; height:11px; border-radius:50%; background:#25d366; border:2px solid #03202e }
+  .wa-head b { display:block; font-size:15px } .wa-head small { color:var(--muted); font-size:12.5px }
+  .wa-x { margin-left:auto; background:none; border:0; color:var(--muted); font-size:22px; cursor:pointer; line-height:1; padding:4px }
+  .wa-body { padding:16px } .wa-msg { background:#ffffff14; padding:11px 14px; border-radius:16px 16px 16px 4px; font-size:14.5px; line-height:1.5; margin-bottom:14px }
+  .wa-in { width:100%; resize:none; height:70px; border-radius:14px; border:1px solid var(--line); background:#ffffff0d; color:var(--txt); font:14px Sora, sans-serif; padding:10px 12px; outline:0 } .wa-in:focus { border-color:#25d366 }
+  .wa-send { margin-top:10px; width:100%; justify-content:center }
+  .wa-alt { display:flex; gap:8px; margin-top:10px } .wa-alt a { flex:1; display:flex; align-items:center; justify-content:center; gap:7px; padding:9px; border-radius:12px; border:1px solid var(--line); font-size:13.5px; color:var(--muted) } .wa-alt a:hover { color:var(--cyan); border-color:#3ff5e166 } .wa-alt svg { width:16px; height:16px }
+  @media (max-width:560px) { .wa-fab { right:16px; bottom:16px } .wa-pop { right:16px; bottom:90px } }
+  footer { text-align:center; padding:24px; color:var(--muted); font-size:13px; position:relative; z-index:1 }
+
+  @media (max-width:860px) {
+    nav { padding:12px 16px }
+    .hero { grid-template-columns:1fr; padding:110px 16px 40px; min-height:80vh } .hero .lead { font-size:18px }
+    section.layer { padding:80px 16px 60px }
+    .chatwrap, .fears, .jobs, .ideas { grid-template-columns:1fr }
+    #niche { font-size:16px } .fbox { padding-left:14px } .total { text-align:left }
+  }
+</style>
+</head>
+<body>
+<div id="sea"></div>
+<canvas id="plankton"></canvas>
+<nav><a class="logo" href="#">my<b>.</b>ai <small class="st">studio</small></a><a class="btn" href="#kontakt">Umów rozmowę</a></nav>
+<main>
+  <header class="hero">
+    <div>
+      <canvas id="logo" aria-label="my.ai studio"></canvas>
+      <div class="studio">studio</div>
+      <span class="badge">asystenci AI dla firm</span>
+      <h1>Moje AI. <span>Twój czas.</span></h1>
+      <p class="lead">Asystenci AI, którzy przejmują powtarzalną pracę w Twojej firmie.<br>Prosto, konkretnie i bez technicznego żargonu.</p>
+      <div class="cta2"><a class="btn full" href="#zakres">Rozwiązania dla Twojej firmy</a><a class="btn" href="#czat">Zobacz demo</a></div>
+    </div>
+  </header>
+
+  <section class="layer" id="zakres" style="padding-bottom:20px">
+    <div class="rv">
+      <div class="m">Zakres usług</div>
+      <h2>Co mogę zautomatyzować w Twojej firmie</h2>
+      <p class="sub">Trzy obszary, w których firmy tracą najwięcej czasu.<br>Każde rozwiązanie dopasowuję do Twojego sposobu pracy.</p>
+    </div>
+    <div class="jobs rv">
+      <div class="job"><div class="e">01</div><h3>Obsługa klienta</h3><p>Odpowiedzi na wiadomości i telefony w kilka sekund, także po godzinach.<br>Nietypowe sprawy trafiają do Ciebie.</p></div>
+      <div class="job"><div class="e">02</div><h3>Terminy i kalendarz</h3><p>Umawianie, przekładanie i potwierdzanie wizyt.<br>Przypomnienia, które ograniczają nieobecności.</p></div>
+      <div class="job"><div class="e">03</div><h3>Dokumenty i poczta</h3><p>Posortowana skrzynka i gotowe szkice odpowiedzi.<br>Faktury co miesiąc trafiają do księgowej.</p></div>
+    </div>
+  </section>
+
+  <section class="layer" id="branza" style="padding-top:50px">
+    <div class="rv">
+      <div class="m">Dla Twojej branży</div>
+      <h2>Wpisz swoją branżę</h2>
+      <p class="sub">Zobacz, co konkretnie mogę usprawnić w Twojej firmie.<br>Zaznacz, co Ci się przyda, a przygotuję propozycję.</p>
+    </div>
+    <div class="finder rv">
+      <div class="fbox">
+        <span class="fi">🔍</span>
+        <input id="niche" type="text" placeholder="np. salon kosmetyczny, restauracja, mechanik…" autocomplete="off" aria-label="Twoja branża">
+      </div>
+      <div class="pop" id="pop"></div>
+      <div id="res" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="layer" id="czat">
+    <div class="chatwrap">
+      <div class="rv">
+        <div class="m">Demo</div>
+        <h2>Zobacz, jak pracuje asystent</h2>
+        <p class="sub">Przykładowa rozmowa z asystentem, którego konfiguruję dla firmy.<br>Wybierz pytanie, aby zobaczyć odpowiedź.</p>
+      </div>
+      <div class="phone rv">
+        <div class="top"><div class="av" style="font-size:14px;font-weight:800;color:#02131c">AI</div><div><b>Asystent firmy</b><small>● online</small></div></div>
+        <div class="msgs" id="msgs"><div class="msg ai">Dzień dobry! W czym mogę pomóc?</div></div>
+        <div class="qs" id="qs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer" id="strachy">
+    <div class="rv">
+      <div class="m">Najczęstsze pytania</div>
+      <h2>Najczęstsze wątpliwości</h2>
+      <p class="sub">Te pytania słyszę najczęściej przed rozpoczęciem współpracy.<br>Kliknij, aby zobaczyć odpowiedź.</p>
+    </div>
+    <div class="fears rv">
+      <div class="fear"><div class="q"><div class="e">01</div><h3>„Nie znam się na technologii”</h3></div><div class="a"><b>Nie musisz.</b><p>Konfigurację biorę na siebie. Otrzymujesz gotowe narzędzie i krótką instrukcję po polsku.</p></div><small>pokaż odpowiedź</small></div>
+      <div class="fear"><div class="q"><div class="e">02</div><h3>„AI będzie brzmieć sztucznie”</h3></div><div class="a"><b>Asystent pisze Twoim stylem.</b><p>Uczę go Twojego języka, oferty i cennika. Klienci otrzymują naturalne, rzeczowe odpowiedzi.</p></div><small>pokaż odpowiedź</small></div>
+      <div class="fear"><div class="q"><div class="e">03</div><h3>„To pewnie kosztowne”</h3></div><div class="a"><b>Zaczynamy od jednego rozwiązania.</b><p>Wdrażamy to, co najszybciej oszczędza czas. Kolejne kroki tylko wtedy, gdy widzisz efekty.</p></div><small>pokaż odpowiedź</small></div>
+      <div class="fear"><div class="q"><div class="e">04</div><h3>„Co z bezpieczeństwem danych?”</h3></div><div class="a"><b>Dane pozostają pod kontrolą.</b><p>Weryfikacja dwuetapowa, kopie zapasowe i dostęp wyłącznie do niezbędnych informacji.</p></div><small>pokaż odpowiedź</small></div>
+      <div class="fear"><div class="q"><div class="e">05</div><h3>„Nie mam czasu na wdrożenie”</h3></div><div class="a"><b>Wystarczy jedna rozmowa.</b><p>Około 15 minut na początek, resztę przygotowuję samodzielnie. Pierwsza wersja działa zwykle po tygodniu.</p></div><small>pokaż odpowiedź</small></div>
+      <div class="fear"><div class="q"><div class="e">06</div><h3>„Moi klienci mówią w różnych językach”</h3></div><div class="a"><b>To żaden problem.</b><p>Asystent obsługuje polski, hiszpański, angielski i wiele innych języków. Sama prowadzę firmę w Hiszpanii.</p></div><small>pokaż odpowiedź</small></div>
+    </div>
+  </section>
+
+
+  <section class="end" id="kontakt"><div class="rv"><h2>Porozmawiajmy<br><span>o Twojej firmie.</span></h2><p class="lead" style="margin:0 auto 30px;max-width:760px">Nazywam się Gosia i pomagam firmom oszczędzać czas dzięki AI.<br>Opisz, co zajmuje Ci najwięcej czasu, a odpowiem z konkretną propozycją.</p><div class="contacts"><a class="cbtn wa" data-k="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg>Napisz na WhatsApp</a><a class="cbtn" data-k="tel" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Zadzwoń</a><a class="cbtn" data-k="mail" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>kontakt@myaistudio.pl</a></div></div></section>
+</main>
+<button class="wa-fab" id="waFab" aria-label="Napisz na WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg><span class="dot" id="waDot"></span></button>
+<div class="wa-pop" id="waPop" role="dialog" aria-label="Kontakt przez WhatsApp">
+  <div class="wa-head"><div class="av">G</div><div><b>Gosia · my.ai studio</b><small>zwykle odpowiadam w ciągu godziny</small></div><button class="wa-x" id="waX" aria-label="Zamknij">×</button></div>
+  <div class="wa-body">
+    <div class="wa-msg">Dzień dobry! Chętnie pomogę.<br>Napisz, czym zajmuje się Twoja firma i co zabiera Ci najwięcej czasu.</div>
+    <textarea class="wa-in" id="waIn" placeholder="Twoja wiadomość…">Dzień dobry, chcę porozmawiać o asystencie AI dla mojej firmy.</textarea>
+    <a class="cbtn wa wa-send" id="waSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg>Wyślij na WhatsApp</a>
+    <div class="wa-alt"><a data-k="tel" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Zadzwoń</a><a data-k="mail" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>E-mail</a></div>
+  </div>
+</div>
+<footer>myaistudio.pl · Gosia · PL · ES · EN</footer>
+
+<script src="czasteczki.js"></script>
+<script>
+  // plankton
+  const c = document.getElementById('plankton'), x = c.getContext('2d'); let W, H, mx = -999, my = -999; const depth = .45;
+  function rs() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+  rs(); addEventListener('resize', rs);
+  const P = Array.from({ length: innerWidth < 700 ? 70 : 150 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.8, s: .1 + Math.random() * .35, ph: Math.random() * 6, c: Math.random() < .7 ? '63,245,225' : '138,125,255' }));
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+  (function f(t) {
+    requestAnimationFrame(f); x.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.y -= p.s; p.x += Math.sin(t / 2000 + p.ph) * .3;
+      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1; if (d < 120) { p.x += dx / d * 2; p.y += dy / d * 2; }
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      const a = (.25 + depth * .75) * (.5 + .5 * Math.sin(t / 700 + p.ph)) + (d < 160 ? .6 : 0);
+      x.fillStyle = `rgba(${p.c},${Math.min(1, a)})`; x.shadowColor = `rgb(${p.c})`; x.shadowBlur = 8 * depth + 2;
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+    }
+  })(0);
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(l => io.observe(l));
+
+  // ===== wyszukiwarka branży: k = słowa kluczowe (bez polskich znaków), i = propozycje [ikona, tytuł, opis, godzin tygodniowo] =====
+  const BR = [
+    { n: 'Salon beauty i fryzjer', chip: 'salon beauty', k: ['salon', 'fryzjer', 'kosmety', 'beauty', 'paznok', 'manicure', 'barber', 'rzesy', 'brwi', 'makijaz', 'spa', 'masaz', 'tatuaz', 'wizaz', 'stylist'], i: [
+      ['📅', 'Rezerwacja wizyt 24/7', 'Klientka sama wybiera usługę i godzinę przez Instagram, WhatsApp albo stronę. Wizyta trafia prosto do kalendarza.', 4],
+      ['🔔', 'Przypomnienia o wizycie', 'SMS lub WhatsApp dzień wcześniej z przyciskiem „potwierdzam / przekładam”. Mniej pustych okienek.', 2],
+      ['💬', 'Odpowiedzi na DM-y', 'Asystent odpowiada na „ile kosztuje”, „macie wolne w sobotę?” i wysyła cennik w Twoim stylu.', 4],
+      ['📸', 'Posty z Twoich zdjęć', 'Wrzucasz zdjęcia efektów, a AI pisze opis, hashtagi i planuje publikację na cały tydzień.', 3],
+      ['🎂', 'Powroty klientek', 'Automatyczna wiadomość po 5 tygodniach („czas na odświeżenie?”) i życzenia urodzinowe z rabatem.', 1],
+      ['⭐', 'Prośba o opinię', 'Po wizycie klientka dostaje link do opinii Google. Więcej gwiazdek bez proszenia.', 1] ] },
+    { n: 'Gabinet: lekarz, dentysta, fizjo, psycholog', chip: 'gabinet', k: ['gabinet', 'lekarz', 'dentyst', 'stomatolog', 'fizjo', 'psycholog', 'terapeut', 'dietety', 'rehabilit', 'klinik', 'medycz', 'przychodni', 'ortodont', 'osteopat', 'logoped'], i: [
+      ['📞', 'Sekretarka AI przy telefonie', 'Odbiera, gdy przyjmujesz pacjenta. Umawia, przekłada i odwołuje wizyty w kalendarzu.', 6],
+      ['🔔', 'Przypomnienia i potwierdzenia', 'Pacjent dostaje przypomnienie z prośbą o potwierdzenie. Zwolnione terminy od razu trafiają do listy oczekujących.', 3],
+      ['📝', 'Ankieta przed wizytą', 'Pacjent wypełnia wywiad online przed przyjściem. Ty dostajesz czytelne podsumowanie.', 2],
+      ['🗣️', 'Notatki z wizyty z dyktowania', 'Mówisz kilka zdań po wizycie, a AI robi z tego uporządkowaną notatkę.', 3],
+      ['💬', 'Odpowiedzi na częste pytania', 'Ceny, dojazd, przygotowanie do zabiegu, w kilku językach. Trudne pytania przekazywane Tobie.', 2],
+      ['🧾', 'Faktury do księgowej', 'Faktury i paragony same trafiają do folderu i co miesiąc wychodzą do biura rachunkowego.', 1] ] },
+    { n: 'Restauracja, kawiarnia, catering', chip: 'restauracja', k: ['restaur', 'kawiar', 'bistro', 'bar', 'pizz', 'cater', 'gastro', 'cukier', 'piekar', 'food', 'kuchni', 'lodziar', 'sushi', 'kebab', 'pub', 'cafe'], i: [
+      ['🪑', 'Rezerwacje stolików', 'Przez telefon, Instagram i stronę, z potwierdzeniem i przypomnieniem dla gościa.', 4],
+      ['🍝', 'Menu dnia w 5 minut', 'Robisz zdjęcie tablicy, a AI publikuje ładny post, story i aktualizuje menu na stronie.', 3],
+      ['💬', 'Odpowiedzi o godziny, alergeny i dostawy', 'Asystent zna menu, alergeny i godziny otwarcia. Odpowiada w kilku językach.', 3],
+      ['📦', 'Zamówienia u dostawców', 'Lista braków z kuchni zamienia się w gotowe zamówienie wysłane do hurtowni.', 2],
+      ['⭐', 'Odpowiedzi na opinie', 'AI przygotowuje uprzejme odpowiedzi na opinie Google i TripAdvisor do Twojej akceptacji.', 1],
+      ['🎉', 'Zapytania o imprezy', 'Formularz na wesela, urodziny i firmówki, który od razu liczy wstępną ofertę.', 2] ] },
+    { n: 'Sklep stacjonarny i butik', chip: 'sklep', k: ['sklep', 'butik', 'boutique', 'odziez', 'ksiegar', 'zabawk', 'jubiler', 'optyk', 'drogeri', 'apteka', 'galanter', 'obuwi', 'monopol', 'spozyw'], i: [
+      ['💬', 'Odpowiedzi na „czy macie…?”', 'Asystent na Instagramie i WhatsAppie zna asortyment i godziny otwarcia.', 3],
+      ['📸', 'Nowości na Instagramie', 'Zdjęcie z telefonu zamienia się w post z opisem, ceną i hashtagami.', 3],
+      ['📋', 'Stany i zamówienia', 'Prosty arkusz, który przypomina, czego brakuje, i przygotowuje zamówienie do hurtowni.', 2],
+      ['🎁', 'Karta stałego klienta', 'Klienci zbierają punkty w telefonie i dostają wiadomość o promocjach.', 1],
+      ['🧾', 'Faktury do księgowej', 'Faktury od dostawców same lądują w jednym folderze i co miesiąc u księgowej.', 1] ] },
+    { n: 'Sklep internetowy', chip: 'sklep online', k: ['sklep', 'sklep internet', 'e-commerce', 'ecommerce', 'shopify', 'woocommerce', 'allegro', 'etsy', 'online', 'internetow', 'dropship', 'amazon', 'vinted'], i: [
+      ['📦', '„Gdzie jest moja paczka?”', 'Asystent sprawdza status zamówienia i odpowiada klientowi sam, o każdej porze.', 5],
+      ['✍️', 'Opisy produktów', 'Ze zdjęcia i kilku słów AI pisze opis, tytuł i słowa kluczowe, także w innych językach.', 4],
+      ['↩️', 'Zwroty i reklamacje', 'Klient wypełnia prosty formularz, a Ty dostajesz gotową sprawę do kliknięcia.', 2],
+      ['🛒', 'Porzucone koszyki', 'Przypomnienie z miłą wiadomością odzyskuje część sprzedaży bez Twojej pracy.', 1],
+      ['📊', 'Raport tygodniowy', 'Jedna wiadomość w poniedziałek: co się sprzedało, czego brakuje, co zamówić.', 2],
+      ['📣', 'Newsletter i posty', 'AI przygotowuje kampanię z nowości i promocji, Ty tylko zatwierdzasz.', 3] ] },
+    { n: 'Warsztat i serwis', chip: 'warsztat', k: ['warsztat', 'mechanik', 'samochod', 'auto', 'wulkaniz', 'serwis', 'lakiern', 'blachar', 'rower', 'naprawa', 'motocykl', 'detailing', 'myjni'], i: [
+      ['📞', 'Telefon, który nie przerywa pracy', 'Sekretarka AI odbiera, gdy masz ręce w smarze. Zapisuje auto, usterkę i termin.', 5],
+      ['📲', 'SMS: „auto gotowe”', 'Klient dostaje wiadomość ze statusem i kwotą, bez dzwonienia do Ciebie.', 2],
+      ['🧮', 'Szybka wycena', 'Opisujesz naprawę głosem, AI układa kosztorys i wysyła go klientowi do akceptacji.', 3],
+      ['🛞', 'Przypomnienia sezonowe', 'Wymiana opon, przegląd, olej. Klienci sami wracają na czas.', 1],
+      ['🧾', 'Faktury i części', 'Faktury za części same trafiają do folderu i do księgowej.', 1] ] },
+    { n: 'Apartamenty, wynajem, hotel', chip: 'wynajem', k: ['apartam', 'wynaj', 'hotel', 'hostel', 'pensjonat', 'airbnb', 'booking', 'nocleg', 'turyst', 'agroturyst', 'domki', 'kemping', 'camping', 'villa', 'willa'], i: [
+      ['🌍', 'Odpowiedzi gościom w ich języku', 'Wi-Fi, dojazd, zameldowanie, polecane miejsca. Asystent odpowiada od razu, 24/7.', 5],
+      ['🔑', 'Automatyczne instrukcje przyjazdu', 'Przed przyjazdem gość dostaje kod, mapę i zasady domu.', 2],
+      ['🧹', 'Plan sprzątania', 'Ekipa sprzątająca dostaje grafik od razu po nowej rezerwacji.', 2],
+      ['⭐', 'Opinie po pobycie', 'Podziękowanie i prośba o opinię wysyłane same po wymeldowaniu.', 1],
+      ['🧾', 'Rozliczenia i IVA', 'Wpływy i faktury uporządkowane co kwartał dla gestorii.', 2] ] },
+    { n: 'Biuro rachunkowe, kancelaria', chip: 'biuro', k: ['biuro', 'ksiegow', 'rachunk', 'gestor', 'podatk', 'kadr', 'kancelari', 'prawnik', 'adwokat', 'radca', 'notar', 'doradca', 'ubezpiecz', 'tlumacz'], i: [
+      ['📥', 'Zbieranie dokumentów od klientów', 'Klienci wrzucają faktury przez prosty link. System przypomina tym, którzy zapomnieli.', 5],
+      ['🔎', 'Odczyt faktur', 'AI odczytuje dane z faktur i paragonów i układa je w tabeli gotowej do księgowania.', 6],
+      ['📧', 'Sortowanie poczty', 'Maile posegregowane według klienta i pilności, z gotowymi szkicami odpowiedzi.', 4],
+      ['📅', 'Terminarz klientów', 'Klienci dostają automatyczne przypomnienia o terminach podatkowych.', 2],
+      ['📄', 'Szablony pism', 'Typowe pisma i odpowiedzi przygotowane w kilka sekund do Twojej poprawki.', 3] ] },
+    { n: 'Nieruchomości', chip: 'nieruchomości', k: ['nieruchom', 'posrednik', 'agent', 'agencja', 'mieszkani', 'deweloper', 'inmobiliari', 'zarzadca'], i: [
+      ['🏠', 'Opisy ofert', 'Ze zdjęć i kilku danych AI pisze atrakcyjny opis po polsku, hiszpańsku i angielsku.', 3],
+      ['💬', 'Pierwszy kontakt z zainteresowanymi', 'Asystent odpowiada na pytania o ofertę i umawia oglądanie.', 4],
+      ['🎯', 'Dopasowanie ofert', 'Nowa oferta trafia od razu do klientów, którzy szukają właśnie takiej.', 2],
+      ['📋', 'Lejek klientów', 'Wszystkie kontakty w jednym miejscu, z przypomnieniem, do kogo zadzwonić.', 2] ] },
+    { n: 'Budowlanka i fachowcy', chip: 'remonty', k: ['budow', 'remont', 'hydraul', 'elektryk', 'stolar', 'glazur', 'malarz', 'dekarz', 'ogrod', 'instalat', 'wykonczen', 'fachow', 'architekt', 'projektant wnetrz', 'klimatyz', 'fotowolt'], i: [
+      ['📸', 'Zapytania ze zdjęciem', 'Klient wysyła zdjęcie i opis, a Ty dostajesz uporządkowane zlecenie zamiast 10 SMS-ów.', 3],
+      ['🧮', 'Szybkie kosztorysy', 'Dyktujesz zakres prac, AI układa czytelny kosztorys z Twoimi stawkami.', 4],
+      ['📞', 'Odbieranie telefonów na budowie', 'Sekretarka AI zapisuje, kto dzwonił i po co, oraz proponuje termin oględzin.', 4],
+      ['📅', 'Harmonogram ekipy', 'Wszyscy wiedzą, kto, gdzie i kiedy. Zmiany idą do ekipy jedną wiadomością.', 2],
+      ['🏗️', 'Portfolio z realizacji', 'Zdjęcia przed i po zamieniają się w posty i galerię na stronie.', 2] ] },
+    { n: 'Fitness, joga, trener', chip: 'fitness', k: ['fitness', 'trener', 'silown', 'joga', 'yoga', 'pilates', 'studio', 'taniec', 'tanc', 'crossfit', 'sport', 'basen', 'personal', 'sztuki walki'], i: [
+      ['📅', 'Zapisy na zajęcia', 'Klienci zapisują się i wypisują sami. Lista rezerwowa uzupełnia się automatycznie.', 4],
+      ['💳', 'Karnety i płatności', 'Przypomnienia o kończącym się karnecie i link do płatności.', 2],
+      ['🥗', 'Plany dla podopiecznych', 'AI przygotowuje szkic planu treningu lub diety, który Ty tylko poprawiasz.', 4],
+      ['📲', 'Motywacja między treningami', 'Krótkie wiadomości i przypomnienia, które trzymają klientów przy Tobie.', 1],
+      ['🎬', 'Rolki z treningów', 'Nagranie z telefonu zamienia się w rolkę z napisami.', 3] ] },
+    { n: 'Szkoła, kursy, korepetycje', chip: 'kursy', k: ['szkol', 'kurs', 'korepet', 'nauczyc', 'lekcj', 'jezyk', 'edukac', 'przedszkol', 'zlobek', 'warsztaty', 'szkolen', 'akademi', 'muzyk'], i: [
+      ['📝', 'Zapisy i grupy', 'Formularz zapisów, który sam dzieli uczniów na grupy i wysyła potwierdzenia.', 3],
+      ['💬', 'Odpowiedzi rodzicom', 'Asystent odpowiada na pytania o plan, ceny i nieobecności.', 3],
+      ['📚', 'Materiały do lekcji', 'AI przygotowuje ćwiczenia, testy i karty pracy dopasowane do poziomu.', 4],
+      ['💳', 'Przypomnienia o płatnościach', 'Uprzejme przypomnienia wysyłane same, bez niezręcznych rozmów.', 1] ] },
+    { n: 'Fotograf, wideo, eventy, śluby', chip: 'eventy', k: ['fotograf', 'wideo', 'video', 'film', 'event', 'wesel', 'slub', 'dj', 'wedding', 'animator', 'dekorac', 'organizac'], i: [
+      ['📩', 'Zapytania o termin', 'Asystent od razu sprawdza wolną datę i wysyła ofertę z cennikiem.', 3],
+      ['📄', 'Umowy i zaliczki', 'Umowa z danymi klienta wypełnia się sama. Link do zaliczki leci razem z nią.', 2],
+      ['🗓️', 'Przypomnienia przed eventem', 'Klient dostaje listę ustaleń i plan dnia. Ty dostajesz checklistę.', 1],
+      ['🖼️', 'Wybór zdjęć i opisy', 'AI pomaga przy selekcji i pisze opisy do portfolio i social mediów.', 3] ] },
+    { n: 'Zwierzęta: weterynarz, groomer, hotel', chip: 'zwierzęta', k: ['weteryn', 'groom', 'zwierz', 'pies', 'psy', 'kot', 'koty', 'behawior', 'zoolog', 'hotel dla'], i: [
+      ['📅', 'Umawianie wizyt', 'Właściciel umawia wizytę 24/7, a przypomnienie przychodzi samo.', 3],
+      ['💉', 'Przypomnienia o szczepieniach', 'Właściciele dostają wiadomość o szczepieniu i odrobaczaniu na czas.', 1],
+      ['💬', 'Odpowiedzi na częste pytania', 'Przygotowanie do zabiegu, ceny, dojazd. Pilne sprawy idą od razu do Ciebie.', 2],
+      ['📸', 'Zdjęcia dla właścicieli', 'Krótka relacja ze zdjęciem z pobytu lub strzyżenia, wysyłana jednym kliknięciem.', 1] ] },
+    { n: 'Sprzątanie i usługi domowe', chip: 'sprzątanie', k: ['sprzat', 'clean', 'pranie', 'pralni', 'opiek', 'niani', 'przeprowadz', 'ogrodnik', 'zlota raczka', 'czyszcz'], i: [
+      ['🧮', 'Wycena online', 'Klient podaje metraż i zakres, a wycena przychodzi w minutę.', 3],
+      ['📅', 'Grafik ekipy', 'Zlecenia same układają się w plan dnia z adresami dla każdej osoby.', 3],
+      ['🔁', 'Stałe zlecenia', 'Cykliczne sprzątania z przypomnieniem dla klienta i ekipy.', 1],
+      ['⭐', 'Opinie po usłudze', 'Prośba o opinię wysyłana sama po każdym zleceniu.', 1] ] },
+    { n: 'Coach, konsultant, freelancer', chip: 'freelancer', k: ['coach', 'konsult', 'freelanc', 'doradz', 'mentor', 'grafik', 'copywrit', 'marketing', 'programist', 'wirtualna asyst', 'influenc', 'tworca', 'trener biznes', 'szkoleniow'], i: [
+      ['🗓️', 'Umawianie konsultacji', 'Link do kalendarza z płatnością z góry. Koniec z ustalaniem terminu w 8 mailach.', 3],
+      ['🗣️', 'Notatki ze spotkań', 'Nagranie rozmowy zamienia się w notatkę z ustaleniami i zadaniami.', 3],
+      ['✍️', 'Treści z jednego nagrania', 'Z jednego wideo powstają posty, newsletter i rolki.', 4],
+      ['📄', 'Oferty i faktury', 'Oferta z szablonu w 2 minuty. Faktura i przypomnienie o płatności wychodzą same.', 2] ] },
+    { n: 'Kwiaciarnia i rękodzieło', chip: 'kwiaciarnia', k: ['kwiat', 'kwiac', 'florys', 'rekodziel', 'handmade', 'ceramik', 'bizuter', 'swiec', 'pracowni', 'krawc', 'szyc'], i: [
+      ['💐', 'Zamówienia przez czat', 'Klient wybiera bukiet lub produkt, termin i adres w rozmowie z asystentem.', 3],
+      ['📸', 'Katalog ze zdjęć', 'Zdjęcia z telefonu zamieniają się w katalog z opisami i cenami.', 2],
+      ['🎁', 'Przypomnienia o okazjach', 'Klienci dostają wiadomość przed Dniem Matki, Walentynkami albo rocznicą.', 1],
+      ['📣', 'Posty na cały tydzień', 'AI planuje publikacje z Twoich prac, Ty tylko zatwierdzasz.', 3] ] },
+  ];
+  const BASE = [
+    ['💬', 'Asystent, który odpisuje klientom', 'Odpowiada na najczęstsze pytania w Twoim stylu i w kilku językach. Trudne sprawy przekazuje Tobie.', 4],
+    ['📅', 'Terminy i przypomnienia', 'Klienci umawiają się sami, a przypomnienia wychodzą automatycznie.', 3],
+    ['📧', 'Porządek w poczcie', 'Maile posortowane przed śniadaniem, z gotowymi szkicami odpowiedzi.', 3],
+    ['🧾', 'Faktury do księgowej', 'Faktury same trafiają do folderu i co miesiąc wychodzą do biura rachunkowego.', 1],
+    ['📣', 'Posty i rolki', 'Ze zdjęć i nagrań z telefonu powstają gotowe posty na cały tydzień.', 3],
+  ];
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').trim();
+  function match(q) {
+    q = norm(q); if (q.length < 3) return null;
+    let best = null, score = 0;
+    BR.forEach(b => { const s = b.k.reduce((a, k) => a + (q.includes(k) ? k.length + 10 : k.includes(q) ? q.length : 0), 0); if (s > score) { score = s; best = b; } });
+    return best;
+  }
+  const res = document.getElementById('res'), niche = document.getElementById('niche'), pop = document.getElementById('pop');
+  let chosen = new Set(), curList = [], curName = '';
+  function render(q) {
+    chosen.clear();
+    if (norm(q).length < 3) { res.innerHTML = ''; curList = []; return; }
+    const b = match(q);
+    curList = b ? b.i : BASE; curName = b ? b.n : q.trim();
+    const hrs = curList.reduce((a, x) => a + x[3], 0);
+    res.innerHTML = (b ? '' : `<div class="miss">Nie mam jeszcze gotowej listy dla <b>„${q.trim().replace(/[<>&]/g, '')}”</b>. Te rzeczy działają w każdej firmie, a resztę dopasuję po krótkiej rozmowie.</div>`) +
+      `<div class="rhead"><div><h3>${b ? b.n : 'Dla każdej firmy'}</h3><p>Kliknij, żeby zaznaczyć to, co Ci się przyda.</p></div><div class="total"><b>~${hrs} h</b><small>tygodniowo możesz odzyskać</small></div></div>
+       <div class="ideas">${curList.map((x, j) => `<button class="idea" data-j="${j}" style="animation-delay:${j * 70}ms"><span class="e">${x[0]}</span><span><h4>${x[1]}</h4><p>${x[2]}</p><span class="h">⏱ ok. ${x[3]} h tygodniowo</span></span><span class="ck"></span></button>`).join('')}</div>
+       <div class="rfoot"><p id="selp">Zaznacz pomysły, a przygotuję dla Ciebie konkretną propozycję.</p><a class="btn full" id="send" href="#">Poproś o propozycję</a></div>`;
+    res.querySelectorAll('.idea').forEach(el => el.onclick = () => { const j = +el.dataset.j; chosen.has(j) ? chosen.delete(j) : chosen.add(j); el.classList.toggle('on'); el.querySelector('.ck').textContent = chosen.has(j) ? '✓' : ''; upd(); });
+    upd();
+  }
+  function upd() {
+    const sel = [...chosen].sort().map(j => curList[j]), h = sel.reduce((a, x) => a + x[3], 0);
+    document.getElementById('selp').innerHTML = sel.length ? `Wybrane: <b>${sel.length}</b> · razem ok. <b>${h} h</b> tygodniowo` : 'Zaznacz pomysły, a przygotuję dla Ciebie konkretną propozycję.';
+    const body = `Cześć Gosiu!\n\nMoja branża: ${curName}\n\n` + (sel.length ? 'Interesuje mnie:\n' + sel.map(x => '- ' + x[1]).join('\n') : 'Chcę porozmawiać o tym, co możesz zrobić w mojej firmie.') + '\n\nPozdrawiam,\n';
+    document.getElementById('send').href = 'mailto:kontakt@myaistudio.pl?subject=' + encodeURIComponent('Propozycja dla mojej firmy: ' + curName) + '&body=' + encodeURIComponent(body);
+  }
+  let tm; niche.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { render(niche.value); pop.querySelectorAll('button').forEach(x => x.classList.remove('on')); }, 280); });
+  ['salon beauty', 'gabinet', 'restauracja', 'sklep online', 'warsztat', 'biuro', 'remonty', 'fitness', 'wynajem', 'freelancer'].forEach(t => {
+    const b = document.createElement('button'); b.textContent = t; pop.appendChild(b);
+    b.onclick = () => { niche.value = t; render(t); pop.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+  });
+
+  // logo my.ai układa się ze świecących punktów (jak pokaz dronów); kursor je rozgania
+  Czasteczki(document.getElementById('logo'), {
+    count: 2600, gap: 4, size: 1, dot: 1.8, auto: false, glow: true, crisp: true, start: 'bottom', spring: .016, damping: .88,
+    colors: ['#3ff5e1', '#b9fff6', '#8a7dff'],
+    shapes: [{ text: 'my.ai', font: 'Sora', maxW: .96 }],
+  });
+
+  // ===== KONTAKT: tu wpisz swój numer (tylko cyfry, z kierunkowym, bez +) =====
+  const KONTAKT = { tel: '48000000000', mail: 'kontakt@myaistudio.pl' };
+  const waLink = t => 'https://wa.me/' + KONTAKT.tel + (t ? '?text=' + encodeURIComponent(t) : '');
+  document.querySelectorAll('[data-k="wa"]').forEach(a => a.href = waLink('Dzień dobry, chcę porozmawiać o asystencie AI dla mojej firmy.'));
+  document.querySelectorAll('[data-k="tel"]').forEach(a => a.href = 'tel:+' + KONTAKT.tel);
+  document.querySelectorAll('[data-k="mail"]').forEach(a => a.href = 'mailto:' + KONTAKT.mail);
+  const waPop = document.getElementById('waPop'), waIn = document.getElementById('waIn'), waSend = document.getElementById('waSend');
+  const setSend = () => waSend.href = waLink(waIn.value.trim()); setSend(); waIn.addEventListener('input', setSend);
+  function waOpen(v) { waPop.classList.toggle('open', v); document.getElementById('waDot').style.display = 'none'; try { sessionStorage.setItem('waSeen', '1'); } catch (e) {} }
+  document.getElementById('waFab').onclick = () => waOpen(!waPop.classList.contains('open'));
+  document.getElementById('waX').onclick = () => waOpen(false);
+  // okienko otwiera się samo po 8 s, raz na wizytę
+  let seen = false; try { seen = sessionStorage.getItem('waSeen') === '1'; } catch (e) {}
+  if (!seen) setTimeout(() => { if (!waPop.classList.contains('open')) waOpen(true); }, 8000);
+
+  // typografia: krótkie słowa (w, i, z, a, o, u) nie zostają same na końcu linii
+  function sieroty(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) n.nodeValue = n.nodeValue.replace(/(^|[\s(„])([aiouwzAIOUWZ]|na|do|od|po|we|ze|że|nie)\s+/g, '$1$2\u00a0');
+  }
+  sieroty(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => sieroty(n.nodeType === 1 ? n : n.parentNode)))).observe(document.body, { childList: true, subtree: true });
+
+  // czat
+  const QA = [
+    ['Jakie zadania możesz przejąć?', 'Odpowiadam klientom, umawiam terminy, porządkuję pocztę i faktury. Właściciel otrzymuje codzienne podsumowanie.'],
+    ['Czy klient zauważy, że to AI?', 'Piszę stylem firmy i znam jej ofertę. Nietypowe pytania przekazuję właścicielowi.'],
+    ['Macie wolny termin w piątek?', 'Tak, w piątek wolne są godziny 11:00 i 16:30. Czy mam zarezerwować jedną z nich?'],
+    ['W jakim języku możesz mi odpowiedzieć?', 'W takim, w którym najłatwiej Ci się porozumieć. Rozmawiam po polsku, hiszpańsku, angielsku i w wielu innych językach.'],
+  ];
+  const msgs = document.getElementById('msgs'), qs = document.getElementById('qs');
+  function add(who, html) { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+  QA.forEach(([q, a]) => {
+    const b = document.createElement('button'); b.textContent = q; qs.appendChild(b);
+    b.onclick = () => { b.disabled = true; add('me', q); const t = add('ai', '<span class="dots"><span></span><span></span><span></span></span>'); setTimeout(() => { t.innerHTML = a; msgs.scrollTop = msgs.scrollHeight; }, 1100); };
+  });
+  document.querySelectorAll('.fear').forEach(f => f.onclick = () => f.classList.toggle('open'));
+</script>
+</body>
+</html>
