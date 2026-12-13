@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>my.ai studio · Asystenci AI dla firm</title>
-<meta name="description" content="Gosia · my.ai studio: asystenci AI dla firm z każdej branży. Prosto i bez technicznego żargonu.">
+<meta name="description" content="my.ai studio: asystenci AI, którzy przejmują powtarzalną pracę w firmach. Prosto, konkretnie i bez technicznego żargonu. PL · ES · EN.">
+<meta name="theme-color" content="#04263a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="my.ai studio · Moje AI. Twój czas.">
+<meta property="og:description" content="Asystenci AI dla firm: odpowiadają klientom, umawiają terminy i porządkują dokumenty. Porozmawiaj z asystentem głosowym po polsku, hiszpańsku i angielsku.">
+<meta property="og:url" content="https://miaugosia.github.io/myaistudio/">
+<meta property="og:image" content="https://miaugosia.github.io/myaistudio/zrzuty/podglad-linku.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23042a3b'/%3E%3Cg fill='%233ff5e1'%3E%3Ccircle cx='16' cy='44' r='4'/%3E%3Ccircle cx='16' cy='32' r='4'/%3E%3Ccircle cx='24' cy='22' r='4'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Ccircle cx='32' cy='44' r='4'/%3E%3Ccircle cx='40' cy='22' r='4'/%3E%3Ccircle cx='48' cy='32' r='4'/%3E%3Ccircle cx='48' cy='44' r='4'/%3E%3C/g%3E%3Ccircle cx='56' cy='46' r='3.5' fill='%238a7dff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -13,12 +22,17 @@
   #sea { position:fixed; inset:0; z-index:-1; background:radial-gradient(60vw 50vh at 85% 10%, #3ff5e11c, transparent 70%), radial-gradient(50vw 50vh at 5% 60%, #8a7dff18, transparent 70%), linear-gradient(#073f55, #04263a 40%, #020c14 100%) }
   #plankton { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none }
   a { color:inherit; text-decoration:none }
-  nav { position:fixed; inset:0 0 auto; display:flex; justify-content:space-between; align-items:center; padding:14px 40px; z-index:10; background:#041a26b3; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid #ffffff12 }
-  .logo { font-weight:800; font-size:22px } .logo b { color:var(--cyan) }
-  .btn { display:inline-block; padding:12px 24px; border-radius:99px; background:#3ff5e11a; border:1px solid #3ff5e166; color:var(--cyan); font-weight:600; backdrop-filter:blur(8px); transition:.3s; cursor:pointer; font:inherit; font-weight:600 }
+  nav { position:fixed; inset:0 0 auto; display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 40px; z-index:10; background:#041a26b3; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid #ffffff12 }
+  .logo { font-weight:800; font-size:22px; white-space:nowrap } .logo b { color:var(--cyan) }
+  .navr { display:flex; align-items:center; gap:14px }
+  .langs { display:flex; padding:3px; border-radius:99px; border:1px solid var(--line); background:#ffffff08 }
+  .langs button { font:600 13px Sora, sans-serif; color:var(--muted); background:none; border:0; padding:7px 11px; border-radius:99px; cursor:pointer; transition:.2s; letter-spacing:.5px }
+  .langs button:hover { color:var(--txt) } .langs button[aria-pressed=true] { background:var(--cyan); color:#02131c }
+  .btn { display:inline-block; padding:12px 24px; border-radius:99px; background:#3ff5e11a; border:1px solid #3ff5e166; color:var(--cyan); backdrop-filter:blur(8px); transition:.3s; cursor:pointer; font:inherit; font-weight:600 }
   .btn:hover { background:var(--cyan); color:#02131c; box-shadow:0 0 30px #3ff5e1 }
   .btn.full { background:var(--cyan); color:#02131c }
   main { position:relative; z-index:1 }
+  main > * { transition:opacity .25s } body.swap main > * { opacity:.15 }
 
   .hero { min-height:92vh; display:grid; place-items:center; text-align:center; padding:120px 40px 60px; max-width:1100px; margin:0 auto }
   .hero .lead { margin:0 auto 34px; max-width:720px; font-size:21px } .hero .cta2 { justify-content:center }
@@ -40,33 +54,48 @@
   .sub { font-size:18px; color:var(--muted); max-width:760px; margin:0 0 40px }
   .rv { opacity:0; transform:translateY(40px); transition:1s cubic-bezier(.2,.8,.2,1) } .rv.in { opacity:1; transform:none }
 
-  /* czat */
-  .chatwrap { display:grid; grid-template-columns:1fr 420px; gap:50px; align-items:center }
-  .phone { background:#03202ecc; border:1px solid var(--line); border-radius:34px; padding:18px; backdrop-filter:blur(12px); box-shadow:0 0 60px #3ff5e122; width:100%; max-width:420px; justify-self:center }
+  /* czat z asystentem (pisanie + głos) */
+  .chatwrap { display:grid; grid-template-columns:1fr 440px; gap:50px; align-items:center }
+  .vhint { display:inline-flex; align-items:center; gap:10px; margin-top:-14px; padding:10px 16px; border-radius:14px; border:1px dashed #3ff5e166; color:var(--cyan); font-size:15px }
+  .vhint svg { width:20px; height:20px; flex:none }
+  .phone { background:#03202ecc; border:1px solid var(--line); border-radius:34px; padding:18px; backdrop-filter:blur(12px); box-shadow:0 0 60px #3ff5e122; width:100%; max-width:440px; justify-self:center }
   .phone .top { display:flex; align-items:center; gap:10px; padding:4px 6px 14px; border-bottom:1px dashed var(--line) }
-  .phone .av { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--violet)); display:grid; place-items:center; font-size:20px }
+  .phone .av { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--violet)); display:grid; place-items:center; font-size:14px; font-weight:800; color:#02131c; flex:none; position:relative }
+  .phone .av.talk::before { content:''; position:absolute; inset:-5px; border-radius:50%; border:2px solid var(--cyan); animation:talk 1s ease-out infinite }
+  @keyframes talk { from { transform:scale(.9); opacity:1 } to { transform:scale(1.35); opacity:0 } }
   .phone .top b { display:block } .phone .top small { color:var(--cyan) }
-  .msgs { height:290px; overflow-y:auto; padding:14px 4px; display:flex; flex-direction:column; gap:10px }
-  .msg { max-width:84%; padding:10px 14px; border-radius:18px; font-size:15px; animation:pop .4s cubic-bezier(.3,1.6,.5,1) } @keyframes pop { from { transform:scale(.5); opacity:0 } }
+  .eq { display:none; gap:3px; align-items:flex-end; height:14px; margin-left:6px } .eq i { width:3px; background:var(--cyan); border-radius:2px; animation:eq .8s ease-in-out infinite } .eq i:nth-child(2) { animation-delay:.15s } .eq i:nth-child(3) { animation-delay:.3s } .eq i:nth-child(4) { animation-delay:.45s }
+  @keyframes eq { 0%,100% { height:3px } 50% { height:14px } } .phone.speaking .eq { display:inline-flex }
+  .vol { margin-left:auto; width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:#ffffff0a; color:var(--cyan); display:grid; place-items:center; cursor:pointer; flex:none } .vol svg { width:18px; height:18px } .vol[aria-pressed=false] { color:var(--muted) }
+  .msgs { height:300px; overflow-y:auto; padding:14px 4px; display:flex; flex-direction:column; gap:10px; scroll-behavior:smooth }
+  .msg { max-width:86%; padding:10px 14px; border-radius:18px; font-size:15px; animation:pop .4s cubic-bezier(.3,1.6,.5,1) } @keyframes pop { from { transform:scale(.5); opacity:0 } }
   .msg.me { align-self:flex-end; background:var(--cyan); color:#02131c; border-bottom-right-radius:5px } .msg.ai { background:#ffffff14; border-bottom-left-radius:5px }
+  .msg.sys { align-self:center; background:none; color:var(--muted); font-size:13px; text-align:center; padding:2px 8px }
   .dots span { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--muted); margin:0 2px; animation:jump 1s infinite } .dots span:nth-child(2) { animation-delay:.15s } .dots span:nth-child(3) { animation-delay:.3s } @keyframes jump { 30% { transform:translateY(-5px) } }
-  .qs { display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px dashed var(--line) }
-  .qs button { font:inherit; font-size:14px; color:var(--txt); border:1px solid #3ff5e155; background:#3ff5e112; padding:8px 14px; border-radius:99px; cursor:pointer; transition:.2s } .qs button:hover { background:#3ff5e133 } .qs button:disabled { opacity:.35; cursor:default }
+  .qs { display:flex; flex-wrap:wrap; gap:8px; padding:12px 0 10px; border-top:1px dashed var(--line) }
+  .qs button { font:inherit; font-size:13.5px; color:var(--txt); border:1px solid #3ff5e155; background:#3ff5e112; padding:7px 13px; border-radius:99px; cursor:pointer; transition:.2s } .qs button:hover { background:#3ff5e133 }
+  .ask { display:flex; gap:8px; align-items:center }
+  .ask input { flex:1; min-width:0; height:48px; border-radius:99px; border:1px solid var(--line); background:#ffffff0d; color:var(--txt); font:15px Sora, sans-serif; padding:0 18px; outline:0 } .ask input:focus { border-color:var(--cyan) }
+  .ask button { flex:none; width:48px; height:48px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; transition:.2s } .ask button svg { width:22px; height:22px }
+  .send { background:#ffffff14; color:var(--txt) } .send:hover { background:#ffffff26 }
+  .mic { background:var(--cyan); color:#02131c; position:relative; box-shadow:0 0 24px #3ff5e166 }
+  .mic::after { content:''; position:absolute; inset:-6px; border-radius:50%; border:2px solid #3ff5e1aa; animation:talk 2s ease-out infinite }
+  .mic.on { background:#ff4d6d; color:#fff; box-shadow:0 0 30px #ff4d6d99 } .mic.on::after { border-color:#ff4d6daa; animation-duration:1s }
+  .mic.off { background:#ffffff14; color:var(--muted); box-shadow:none } .mic.off::after { display:none }
 
-  /* strachy */
+  /* wątpliwości */
   .fears { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
-  .fear { border-radius:24px; padding:28px; position:relative; cursor:pointer; min-height:210px; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(8px); transition:transform .3s, border-color .3s, box-shadow .3s }
+  .fear { border-radius:24px; padding:28px; position:relative; cursor:pointer; min-height:210px; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(8px); transition:transform .3s, border-color .3s, box-shadow .3s; display:grid; grid-template-rows:1fr auto }
   .fear:hover { transform:translateY(-4px); border-color:#3ff5e166; box-shadow:0 0 30px #3ff5e122 }
-  .fear .q, .fear .a { transition:opacity .35s, transform .35s } .fear { display:grid; grid-template-rows:1fr auto } .fear .q, .fear .a { grid-area:1/1 } .fear .a { opacity:0; transform:translateY(14px) }
+  .fear .q, .fear .a { grid-area:1/1; transition:opacity .35s, transform .35s } .fear .a { opacity:0; transform:translateY(14px) }
   .fear.open { border-color:var(--cyan) } .fear.open .q { opacity:0; transform:translateY(-14px) } .fear.open .a { opacity:1; transform:none }
   .fear .e { font-size:13px; letter-spacing:2px; color:var(--cyan) } .fear h3 { font-size:20px; margin:8px 0 0; font-weight:600 } .fear small { margin-top:18px; color:var(--muted) }
   .fear .a p { margin:0; font-size:16px; color:var(--muted) } .fear .a b { display:block; font-size:21px; margin-bottom:8px; color:var(--cyan) }
 
-  /* co robię */
+  /* zakres usług */
   .jobs { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
   .job { padding:26px; border-radius:24px; background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(8px) }
   .job .e { font-size:13px; letter-spacing:2px; color:var(--cyan) } .job h3 { margin:10px 0 6px; font-size:20px } .job p { margin:0; color:var(--muted); font-size:16px }
-  .for { margin-top:26px; display:flex; flex-wrap:wrap; gap:10px } .for span { padding:8px 16px; border-radius:99px; border:1px solid var(--line); background:var(--glass); font-size:14px }
 
   /* wyszukiwarka branży */
   .finder { max-width:980px }
@@ -104,14 +133,14 @@
   .cbtn { display:inline-flex; align-items:center; gap:10px; padding:13px 22px; border-radius:99px; font-weight:600; border:1px solid #3ff5e166; background:#3ff5e11a; color:var(--cyan); transition:.25s }
   .cbtn svg { width:20px; height:20px } .cbtn:hover { background:var(--cyan); color:#02131c; box-shadow:0 0 30px #3ff5e1aa }
   .cbtn.wa { background:#25d366; border-color:#25d366; color:#04140b } .cbtn.wa:hover { background:#3be57a; box-shadow:0 0 30px #25d36699; color:#04140b }
-  .wa-fab { position:fixed; right:22px; bottom:22px; z-index:30; width:62px; height:62px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; background:#25d366; color:#04140b; box-shadow:0 8px 30px #0008, 0 0 0 0 #25d36699; animation:ring 2.8s infinite }
+  .wa-fab { position:fixed; right:22px; bottom:22px; z-index:30; width:62px; height:62px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; background:#25d366; color:#04140b; box-shadow:0 8px 30px #0008; animation:ring 2.8s infinite }
   .wa-fab svg { width:32px; height:32px } .wa-fab:hover { transform:scale(1.06) }
   .wa-fab .dot { position:absolute; top:4px; right:4px; width:14px; height:14px; border-radius:50%; background:#ff4d6d; border:2px solid #020c14 }
   @keyframes ring { 0% { box-shadow:0 8px 30px #0008, 0 0 0 0 #25d36699 } 70% { box-shadow:0 8px 30px #0008, 0 0 0 16px #25d36600 } 100% { box-shadow:0 8px 30px #0008, 0 0 0 0 #25d36600 } }
   .wa-pop { position:fixed; right:22px; bottom:98px; z-index:30; width:340px; max-width:calc(100vw - 32px); border-radius:22px; overflow:hidden; background:#03202ef2; border:1px solid var(--line); backdrop-filter:blur(14px); box-shadow:0 20px 60px #000a; transform-origin:bottom right; transform:scale(.85) translateY(20px); opacity:0; pointer-events:none; transition:.35s cubic-bezier(.2,.9,.3,1.2) }
   .wa-pop.open { transform:none; opacity:1; pointer-events:auto }
   .wa-head { display:flex; align-items:center; gap:12px; padding:14px 16px; background:#25d3661f; border-bottom:1px solid var(--line) }
-  .wa-head .av { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#02131c; background:linear-gradient(135deg,var(--cyan),var(--violet)); position:relative }
+  .wa-head .av { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#02131c; background:linear-gradient(135deg,var(--cyan),var(--violet)); position:relative; flex:none }
   .wa-head .av::after { content:''; position:absolute; right:0; bottom:1px; width:11px; height:11px; border-radius:50%; background:#25d366; border:2px solid #03202e }
   .wa-head b { display:block; font-size:15px } .wa-head small { color:var(--muted); font-size:12.5px }
   .wa-x { margin-left:auto; background:none; border:0; color:var(--muted); font-size:22px; cursor:pointer; line-height:1; padding:4px }
@@ -123,52 +152,60 @@
   footer { text-align:center; padding:24px; color:var(--muted); font-size:13px; position:relative; z-index:1 }
 
   @media (max-width:860px) {
-    nav { padding:12px 16px }
-    .hero { grid-template-columns:1fr; padding:110px 16px 40px; min-height:80vh } .hero .lead { font-size:18px }
+    nav { padding:12px 16px } .navr .btn { display:none }
+    .hero { padding:110px 16px 40px; min-height:80vh } .hero .lead { font-size:18px }
     section.layer { padding:80px 16px 60px }
     .chatwrap, .fears, .jobs, .ideas { grid-template-columns:1fr }
     #niche { font-size:16px } .fbox { padding-left:14px } .total { text-align:left }
+    .phone { padding:14px; border-radius:28px }
   }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none } .mic::after, .wa-fab { animation:none } }
 </style>
 </head>
 <body>
 <div id="sea"></div>
-<canvas id="plankton"></canvas>
-<nav><a class="logo" href="#">my<b>.</b>ai <small class="st">studio</small></a><a class="btn" href="#kontakt">Umów rozmowę</a></nav>
+<canvas id="plankton" aria-hidden="true"></canvas>
+<nav>
+  <a class="logo" href="#">my<b>.</b>ai <small class="st">studio</small></a>
+  <div class="navr">
+    <div class="langs" role="group" aria-label="Język / Idioma / Language"><button data-l="pl" aria-pressed="true">PL</button><button data-l="es" aria-pressed="false">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <a class="btn" href="#kontakt" data-i="nav">Umów rozmowę</a>
+  </div>
+</nav>
 <main>
   <header class="hero">
     <div>
       <canvas id="logo" aria-label="my.ai studio"></canvas>
       <div class="studio">studio</div>
-      <span class="badge">asystenci AI dla firm</span>
-      <h1>Moje AI. <span>Twój czas.</span></h1>
-      <p class="lead">Asystenci AI, którzy przejmują powtarzalną pracę w Twojej firmie.<br>Prosto, konkretnie i bez technicznego żargonu.</p>
-      <div class="cta2"><a class="btn full" href="#zakres">Rozwiązania dla Twojej firmy</a><a class="btn" href="#czat">Zobacz demo</a></div>
+      <span class="badge" data-i="badge">asystenci AI dla firm</span>
+      <h1 data-i="h1">Moje AI. <span>Twój czas.</span></h1>
+      <p class="lead" data-i="lead">Asystenci AI, którzy przejmują powtarzalną pracę w Twojej firmie.<br>Prosto, konkretnie i bez technicznego żargonu.</p>
+      <div class="cta2"><a class="btn full" href="#zakres" data-i="cta1">Rozwiązania dla Twojej firmy</a><a class="btn" href="#czat" data-i="cta2">Porozmawiaj z asystentem</a></div>
     </div>
   </header>
 
   <section class="layer" id="zakres" style="padding-bottom:20px">
     <div class="rv">
-      <div class="m">Zakres usług</div>
-      <h2>Co mogę zautomatyzować w Twojej firmie</h2>
-      <p class="sub">Trzy obszary, w których firmy tracą najwięcej czasu.<br>Każde rozwiązanie dopasowuję do Twojego sposobu pracy.</p>
+      <div class="m" data-i="zM">Zakres usług</div>
+      <h2 data-i="zH">Co mogę zautomatyzować w Twojej firmie</h2>
+      <p class="sub" data-i="zS">Trzy obszary, w których firmy tracą najwięcej czasu.<br>Każde rozwiązanie dopasowuję do Twojego sposobu pracy.</p>
     </div>
     <div class="jobs rv">
-      <div class="job"><div class="e">01</div><h3>Obsługa klienta</h3><p>Odpowiedzi na wiadomości i telefony w kilka sekund, także po godzinach.<br>Nietypowe sprawy trafiają do Ciebie.</p></div>
-      <div class="job"><div class="e">02</div><h3>Terminy i kalendarz</h3><p>Umawianie, przekładanie i potwierdzanie wizyt.<br>Przypomnienia, które ograniczają nieobecności.</p></div>
-      <div class="job"><div class="e">03</div><h3>Dokumenty i poczta</h3><p>Posortowana skrzynka i gotowe szkice odpowiedzi.<br>Faktury co miesiąc trafiają do księgowej.</p></div>
+      <div class="job"><div class="e">01</div><h3 data-i="j1h">Obsługa klienta</h3><p data-i="j1p">Odpowiedzi na wiadomości i telefony w kilka sekund, także po godzinach.<br>Nietypowe sprawy trafiają do Ciebie.</p></div>
+      <div class="job"><div class="e">02</div><h3 data-i="j2h">Terminy i kalendarz</h3><p data-i="j2p">Umawianie, przekładanie i potwierdzanie wizyt.<br>Przypomnienia, które ograniczają nieobecności.</p></div>
+      <div class="job"><div class="e">03</div><h3 data-i="j3h">Dokumenty i poczta</h3><p data-i="j3p">Posortowana skrzynka i gotowe szkice odpowiedzi.<br>Faktury co miesiąc trafiają do księgowej.</p></div>
     </div>
   </section>
 
   <section class="layer" id="branza" style="padding-top:50px">
     <div class="rv">
-      <div class="m">Dla Twojej branży</div>
-      <h2>Wpisz swoją branżę</h2>
-      <p class="sub">Zobacz, co konkretnie mogę usprawnić w Twojej firmie.<br>Zaznacz, co Ci się przyda, a przygotuję propozycję.</p>
+      <div class="m" data-i="bM">Dla Twojej branży</div>
+      <h2 data-i="bH">Wpisz swoją branżę</h2>
+      <p class="sub" data-i="bS">Zobacz, co konkretnie mogę usprawnić w Twojej firmie.<br>Zaznacz, co Ci się przyda, a przygotuję propozycję.</p>
     </div>
     <div class="finder rv">
       <div class="fbox">
-        <span class="fi">🔍</span>
+        <span class="fi" aria-hidden="true">🔍</span>
         <input id="niche" type="text" placeholder="np. salon kosmetyczny, restauracja, mechanik…" autocomplete="off" aria-label="Twoja branża">
       </div>
       <div class="pop" id="pop"></div>
@@ -179,258 +216,577 @@
   <section class="layer" id="czat">
     <div class="chatwrap">
       <div class="rv">
-        <div class="m">Demo</div>
-        <h2>Zobacz, jak pracuje asystent</h2>
-        <p class="sub">Przykładowa rozmowa z asystentem, którego konfiguruję dla firmy.<br>Wybierz pytanie, aby zobaczyć odpowiedź.</p>
+        <div class="m" data-i="cM">Demo na żywo</div>
+        <h2 data-i="cH">Porozmawiaj z asystentem</h2>
+        <p class="sub" data-i="cS">Wpisz pytanie albo kliknij mikrofon i zapytaj na głos.<br>Asystent odpowie, także głosem.</p>
+        <div class="vhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="cHint">Spróbuj: „Macie wolny termin w piątek?”</span></div>
       </div>
-      <div class="phone rv">
-        <div class="top"><div class="av" style="font-size:14px;font-weight:800;color:#02131c">AI</div><div><b>Asystent firmy</b><small>● online</small></div></div>
-        <div class="msgs" id="msgs"><div class="msg ai">Dzień dobry! W czym mogę pomóc?</div></div>
+      <div class="phone rv" id="phone">
+        <div class="top">
+          <div class="av" id="av">AI</div>
+          <div><b data-i="aName">Asystent firmy</b><small><span data-i="aOn">● online</span><span class="eq"><i></i><i></i><i></i><i></i></span></small></div>
+          <button class="vol" id="vol" aria-pressed="true" aria-label="Głos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6" style="display:none"/></svg></button>
+        </div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
         <div class="qs" id="qs"></div>
+        <form class="ask" id="ask" autocomplete="off">
+          <input id="askIn" type="text" placeholder="Napisz pytanie…" aria-label="Pytanie">
+          <button type="button" class="mic" id="mic" aria-label="Zapytaj głosem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button type="submit" class="send" aria-label="Wyślij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2-7z"/></svg></button>
+        </form>
       </div>
     </div>
   </section>
 
   <section class="layer" id="strachy">
     <div class="rv">
-      <div class="m">Najczęstsze pytania</div>
-      <h2>Najczęstsze wątpliwości</h2>
-      <p class="sub">Te pytania słyszę najczęściej przed rozpoczęciem współpracy.<br>Kliknij, aby zobaczyć odpowiedź.</p>
+      <div class="m" data-i="fM">Najczęstsze pytania</div>
+      <h2 data-i="fH">Najczęstsze wątpliwości</h2>
+      <p class="sub" data-i="fS">Te pytania słyszę najczęściej przed rozpoczęciem współpracy.<br>Kliknij, aby zobaczyć odpowiedź.</p>
     </div>
-    <div class="fears rv">
-      <div class="fear"><div class="q"><div class="e">01</div><h3>„Nie znam się na technologii”</h3></div><div class="a"><b>Nie musisz.</b><p>Konfigurację biorę na siebie. Otrzymujesz gotowe narzędzie i krótką instrukcję po polsku.</p></div><small>pokaż odpowiedź</small></div>
-      <div class="fear"><div class="q"><div class="e">02</div><h3>„AI będzie brzmieć sztucznie”</h3></div><div class="a"><b>Asystent pisze Twoim stylem.</b><p>Uczę go Twojego języka, oferty i cennika. Klienci otrzymują naturalne, rzeczowe odpowiedzi.</p></div><small>pokaż odpowiedź</small></div>
-      <div class="fear"><div class="q"><div class="e">03</div><h3>„To pewnie kosztowne”</h3></div><div class="a"><b>Zaczynamy od jednego rozwiązania.</b><p>Wdrażamy to, co najszybciej oszczędza czas. Kolejne kroki tylko wtedy, gdy widzisz efekty.</p></div><small>pokaż odpowiedź</small></div>
-      <div class="fear"><div class="q"><div class="e">04</div><h3>„Co z bezpieczeństwem danych?”</h3></div><div class="a"><b>Dane pozostają pod kontrolą.</b><p>Weryfikacja dwuetapowa, kopie zapasowe i dostęp wyłącznie do niezbędnych informacji.</p></div><small>pokaż odpowiedź</small></div>
-      <div class="fear"><div class="q"><div class="e">05</div><h3>„Nie mam czasu na wdrożenie”</h3></div><div class="a"><b>Wystarczy jedna rozmowa.</b><p>Około 15 minut na początek, resztę przygotowuję samodzielnie. Pierwsza wersja działa zwykle po tygodniu.</p></div><small>pokaż odpowiedź</small></div>
-      <div class="fear"><div class="q"><div class="e">06</div><h3>„Moi klienci mówią w różnych językach”</h3></div><div class="a"><b>To żaden problem.</b><p>Asystent obsługuje polski, hiszpański, angielski i wiele innych języków. Sama prowadzę firmę w Hiszpanii.</p></div><small>pokaż odpowiedź</small></div>
-    </div>
+    <div class="fears rv" id="fears"></div>
   </section>
 
-
-  <section class="end" id="kontakt"><div class="rv"><h2>Porozmawiajmy<br><span>o Twojej firmie.</span></h2><p class="lead" style="margin:0 auto 30px;max-width:760px">Nazywam się Gosia i pomagam firmom oszczędzać czas dzięki AI.<br>Opisz, co zajmuje Ci najwięcej czasu, a odpowiem z konkretną propozycją.</p><div class="contacts"><a class="cbtn wa" data-k="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg>Napisz na WhatsApp</a><a class="cbtn" data-k="tel" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Zadzwoń</a><a class="cbtn" data-k="mail" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>kontakt@myaistudio.pl</a></div></div></section>
+  <section class="end" id="kontakt"><div class="rv">
+    <h2 data-i="eH">Porozmawiajmy<br><span>o Twojej firmie.</span></h2>
+    <p class="lead" style="margin:0 auto 30px;max-width:760px" data-i="eP">Nazywam się Gosia i pomagam firmom oszczędzać czas dzięki AI.<br>Opisz, co zajmuje Ci najwięcej czasu, a odpowiem z konkretną propozycją.</p>
+    <div class="contacts">
+      <a class="cbtn wa" data-k="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg><span data-i="kWa">Napisz na WhatsApp</span></a>
+      <a class="cbtn" data-k="tel" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="kTel">Zadzwoń</span></a>
+      <a class="cbtn" data-k="mail" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>kontakt@myaistudio.pl</a>
+    </div>
+  </div></section>
 </main>
-<button class="wa-fab" id="waFab" aria-label="Napisz na WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg><span class="dot" id="waDot"></span></button>
-<div class="wa-pop" id="waPop" role="dialog" aria-label="Kontakt przez WhatsApp">
-  <div class="wa-head"><div class="av">G</div><div><b>Gosia · my.ai studio</b><small>zwykle odpowiadam w ciągu godziny</small></div><button class="wa-x" id="waX" aria-label="Zamknij">×</button></div>
+<button class="wa-fab" id="waFab" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg><span class="dot" id="waDot"></span></button>
+<div class="wa-pop" id="waPop" role="dialog" aria-label="WhatsApp">
+  <div class="wa-head"><div class="av">G</div><div><b>Gosia · my.ai studio</b><small data-i="wTime">zwykle odpowiadam w ciągu godziny</small></div><button class="wa-x" id="waX" aria-label="×">×</button></div>
   <div class="wa-body">
-    <div class="wa-msg">Dzień dobry! Chętnie pomogę.<br>Napisz, czym zajmuje się Twoja firma i co zabiera Ci najwięcej czasu.</div>
-    <textarea class="wa-in" id="waIn" placeholder="Twoja wiadomość…">Dzień dobry, chcę porozmawiać o asystencie AI dla mojej firmy.</textarea>
-    <a class="cbtn wa wa-send" id="waSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg>Wyślij na WhatsApp</a>
-    <div class="wa-alt"><a data-k="tel" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Zadzwoń</a><a data-k="mail" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>E-mail</a></div>
+    <div class="wa-msg" data-i="wMsg">Dzień dobry! Chętnie pomogę.<br>Napisz, czym zajmuje się Twoja firma i co zabiera Ci najwięcej czasu.</div>
+    <textarea class="wa-in" id="waIn"></textarea>
+    <a class="cbtn wa wa-send" id="waSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor"/></svg><span data-i="wSend">Wyślij na WhatsApp</span></a>
+    <div class="wa-alt"><a data-k="tel" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i="kTel">Zadzwoń</span></a><a data-k="mail" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>E-mail</a></div>
   </div>
 </div>
 <footer>myaistudio.pl · Gosia · PL · ES · EN</footer>
 
 <script src="czasteczki.js"></script>
 <script>
-  // plankton
-  const c = document.getElementById('plankton'), x = c.getContext('2d'); let W, H, mx = -999, my = -999; const depth = .45;
-  function rs() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
-  rs(); addEventListener('resize', rs);
-  const P = Array.from({ length: innerWidth < 700 ? 70 : 150 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.8, s: .1 + Math.random() * .35, ph: Math.random() * 6, c: Math.random() < .7 ? '63,245,225' : '138,125,255' }));
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
-  (function f(t) {
-    requestAnimationFrame(f); x.clearRect(0, 0, W, H);
-    for (const p of P) {
-      p.y -= p.s; p.x += Math.sin(t / 2000 + p.ph) * .3;
-      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1; if (d < 120) { p.x += dx / d * 2; p.y += dy / d * 2; }
-      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-      const a = (.25 + depth * .75) * (.5 + .5 * Math.sin(t / 700 + p.ph)) + (d < 160 ? .6 : 0);
-      x.fillStyle = `rgba(${p.c},${Math.min(1, a)})`; x.shadowColor = `rgb(${p.c})`; x.shadowBlur = 8 * depth + 2;
-      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
-    }
-  })(0);
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
-  document.querySelectorAll('.rv').forEach(l => io.observe(l));
+/* =====================================================================
+   1) TEKSTY STRONY W TRZECH JĘZYKACH (PL / ES / EN)
+   ===================================================================== */
+const T = {
+  pl: {
+    title: 'my.ai studio · Asystenci AI dla firm',
+    nav: 'Umów rozmowę', badge: 'asystenci AI dla firm', h1: 'Moje AI. <span>Twój czas.</span>',
+    lead: 'Asystenci AI, którzy przejmują powtarzalną pracę w Twojej firmie.<br>Prosto, konkretnie i bez technicznego żargonu.',
+    cta1: 'Rozwiązania dla Twojej firmy', cta2: 'Porozmawiaj z asystentem',
+    zM: 'Zakres usług', zH: 'Co mogę zautomatyzować w Twojej firmie', zS: 'Trzy obszary, w których firmy tracą najwięcej czasu.<br>Każde rozwiązanie dopasowuję do Twojego sposobu pracy.',
+    j1h: 'Obsługa klienta', j1p: 'Odpowiedzi na wiadomości i telefony w kilka sekund, także po godzinach.<br>Nietypowe sprawy trafiają do Ciebie.',
+    j2h: 'Terminy i kalendarz', j2p: 'Umawianie, przekładanie i potwierdzanie wizyt.<br>Przypomnienia, które ograniczają nieobecności.',
+    j3h: 'Dokumenty i poczta', j3p: 'Posortowana skrzynka i gotowe szkice odpowiedzi.<br>Faktury co miesiąc trafiają do księgowej.',
+    bM: 'Dla Twojej branży', bH: 'Wpisz swoją branżę', bS: 'Zobacz, co konkretnie mogę usprawnić w Twojej firmie.<br>Zaznacz, co Ci się przyda, a przygotuję propozycję.',
+    bPh: 'np. salon kosmetyczny, restauracja, mechanik…', bAria: 'Twoja branża',
+    chips: ['salon beauty', 'gabinet', 'restauracja', 'sklep online', 'warsztat', 'biuro', 'remonty', 'fitness', 'wynajem', 'freelancer'],
+    miss: q => `Nie mam jeszcze gotowej listy dla <b>„${q}”</b>. Te rzeczy działają w każdej firmie, a resztę dopasuję po krótkiej rozmowie.`,
+    any: 'Dla każdej firmy', tick: 'Kliknij, żeby zaznaczyć to, co Ci się przyda.', save: 'tygodniowo możesz odzyskać', perW: h => `⏱ ok. ${h} h tygodniowo`,
+    selNone: 'Zaznacz pomysły, a przygotuję dla Ciebie konkretną propozycję.', sel: (n, h) => `Wybrane: <b>${n}</b> · razem ok. <b>${h} h</b> tygodniowo`, ask: 'Poproś o propozycję',
+    mailSubj: 'Propozycja dla mojej firmy: ', mailHi: 'Cześć Gosiu!', mailInd: 'Moja branża: ', mailWant: 'Interesuje mnie:', mailNone: 'Chcę porozmawiać o tym, co możesz zrobić w mojej firmie.', mailBye: 'Pozdrawiam,',
+    cM: 'Demo na żywo', cH: 'Porozmawiaj z asystentem', cS: 'Wpisz pytanie albo kliknij mikrofon i zapytaj na głos.<br>Asystent odpowie, także głosem.', cHint: 'Spróbuj: „Macie wolny termin w piątek?”',
+    aName: 'Asystent firmy', aOn: '● online', aPh: 'Napisz pytanie…', listen: 'Słucham…', micNo: 'Pytanie głosem działa w Chrome i Edge. Tutaj możesz je wpisać, a odpowiedź i tak usłyszysz.', micDeny: 'Zezwól przeglądarce na użycie mikrofonu (ikona kłódki przy adresie strony).', micErr: 'Nie usłyszałam pytania. Spróbuj jeszcze raz albo wpisz je.',
+    fM: 'Najczęstsze pytania', fH: 'Najczęstsze wątpliwości', fS: 'Te pytania słyszę najczęściej przed rozpoczęciem współpracy.<br>Kliknij, aby zobaczyć odpowiedź.', fShow: 'pokaż odpowiedź',
+    fears: [
+      ['„Nie znam się na technologii”', 'Nie musisz.', 'Konfigurację biorę na siebie. Otrzymujesz gotowe narzędzie i krótką instrukcję po polsku.'],
+      ['„AI będzie brzmieć sztucznie”', 'Asystent pisze Twoim stylem.', 'Uczę go Twojego języka, oferty i cennika. Klienci otrzymują naturalne, rzeczowe odpowiedzi.'],
+      ['„To pewnie kosztowne”', 'Zaczynamy od jednego rozwiązania.', 'Wdrażamy to, co najszybciej oszczędza czas. Kolejne kroki tylko wtedy, gdy widzisz efekty.'],
+      ['„Co z bezpieczeństwem danych?”', 'Dane pozostają pod kontrolą.', 'Weryfikacja dwuetapowa, kopie zapasowe i dostęp wyłącznie do niezbędnych informacji.'],
+      ['„Nie mam czasu na wdrożenie”', 'Wystarczy jedna rozmowa.', 'Około 15 minut na początek, resztę przygotowuję samodzielnie. Pierwsza wersja działa zwykle po tygodniu.'],
+      ['„Moi klienci mówią w różnych językach”', 'To żaden problem.', 'Asystent obsługuje polski, hiszpański, angielski i wiele innych języków. Sama prowadzę firmę w Hiszpanii.'] ],
+    eH: 'Porozmawiajmy<br><span>o Twojej firmie.</span>', eP: 'Nazywam się Gosia i pomagam firmom oszczędzać czas dzięki AI.<br>Opisz, co zajmuje Ci najwięcej czasu, a odpowiem z konkretną propozycją.',
+    kWa: 'Napisz na WhatsApp', kTel: 'Zadzwoń', wTime: 'zwykle odpowiadam w ciągu godziny', wMsg: 'Dzień dobry! Chętnie pomogę.<br>Napisz, czym zajmuje się Twoja firma i co zabiera Ci najwięcej czasu.',
+    wText: 'Dzień dobry, chcę porozmawiać o asystencie AI dla mojej firmy.', wSend: 'Wyślij na WhatsApp',
+  },
+  es: {
+    title: 'my.ai studio · Asistentes de IA para empresas',
+    nav: 'Hablemos', badge: 'asistentes de IA para empresas', h1: 'Mi IA. <span>Tu tiempo.</span>',
+    lead: 'Asistentes de IA que se encargan del trabajo repetitivo de tu empresa.<br>Simple, concreto y sin jerga técnica.',
+    cta1: 'Soluciones para tu empresa', cta2: 'Habla con el asistente',
+    zM: 'Servicios', zH: 'Qué puedo automatizar en tu empresa', zS: 'Tres áreas en las que las empresas pierden más tiempo.<br>Adapto cada solución a tu forma de trabajar.',
+    j1h: 'Atención al cliente', j1p: 'Respuestas a mensajes y llamadas en segundos, también fuera de horario.<br>Los casos especiales te llegan a ti.',
+    j2h: 'Citas y agenda', j2p: 'Reservar, cambiar y confirmar citas.<br>Recordatorios que reducen las ausencias.',
+    j3h: 'Documentos y correo', j3p: 'Bandeja de entrada ordenada y borradores de respuesta listos.<br>Las facturas llegan cada mes a tu gestoría.',
+    bM: 'Para tu sector', bH: 'Escribe tu sector', bS: 'Descubre qué puedo mejorar en tu empresa.<br>Marca lo que te sirva y te prepararé una propuesta.',
+    bPh: 'p. ej. peluquería, restaurante, taller…', bAria: 'Tu sector',
+    chips: ['peluquería', 'clínica', 'restaurante', 'tienda online', 'taller', 'gestoría', 'reformas', 'gimnasio', 'alquiler', 'freelance'],
+    miss: q => `Todavía no tengo una lista preparada para <b>«${q}»</b>. Estas soluciones funcionan en cualquier empresa; el resto lo ajustamos en una breve conversación.`,
+    any: 'Para cualquier empresa', tick: 'Haz clic para marcar lo que te sirva.', save: 'que puedes recuperar cada semana', perW: h => `⏱ aprox. ${h} h por semana`,
+    selNone: 'Marca las ideas y te prepararé una propuesta concreta.', sel: (n, h) => `Seleccionadas: <b>${n}</b> · en total aprox. <b>${h} h</b> por semana`, ask: 'Pedir propuesta',
+    mailSubj: 'Propuesta para mi empresa: ', mailHi: '¡Hola, Gosia!', mailInd: 'Mi sector: ', mailWant: 'Me interesa:', mailNone: 'Quiero hablar de lo que puedes hacer en mi empresa.', mailBye: 'Un saludo,',
+    cM: 'Demo en directo', cH: 'Habla con el asistente', cS: 'Escribe tu pregunta o pulsa el micrófono y pregunta en voz alta.<br>El asistente te responderá, también con voz.', cHint: 'Prueba: «¿Tenéis hueco el viernes?»',
+    aName: 'Asistente de la empresa', aOn: '● en línea', aPh: 'Escribe tu pregunta…', listen: 'Te escucho…', micNo: 'Preguntar por voz funciona en Chrome y Edge. Aquí puedes escribir la pregunta y oirás igualmente la respuesta.', micDeny: 'Permite que el navegador use el micrófono (icono del candado junto a la dirección).', micErr: 'No he oído la pregunta. Inténtalo de nuevo o escríbela.',
+    fM: 'Preguntas frecuentes', fH: 'Dudas frecuentes', fS: 'Son las preguntas que más escucho antes de empezar a trabajar juntos.<br>Haz clic para ver la respuesta.', fShow: 'ver respuesta',
+    fears: [
+      ['«No entiendo de tecnología»', 'No hace falta.', 'Yo me encargo de la configuración. Recibes una herramienta lista y unas instrucciones breves en español.'],
+      ['«La IA sonará artificial»', 'El asistente escribe con tu estilo.', 'Le enseño tu forma de hablar, tu oferta y tus precios. Tus clientes reciben respuestas naturales y claras.'],
+      ['«Seguro que es caro»', 'Empezamos con una sola solución.', 'Implementamos lo que antes te ahorra tiempo. Los siguientes pasos, solo cuando veas resultados.'],
+      ['«¿Y la seguridad de los datos?»', 'Los datos siguen bajo control.', 'Verificación en dos pasos, copias de seguridad y acceso solo a la información necesaria.'],
+      ['«No tengo tiempo para implementarlo»', 'Basta con una conversación.', 'Unos 15 minutos para empezar; el resto lo preparo yo. La primera versión suele funcionar en una semana.'],
+      ['«Mis clientes hablan distintos idiomas»', 'No es ningún problema.', 'El asistente atiende en polaco, español, inglés y muchos otros idiomas. Yo misma tengo una empresa en España.'] ],
+    eH: 'Hablemos<br><span>de tu empresa.</span>', eP: 'Me llamo Gosia y ayudo a las empresas a ahorrar tiempo con la IA.<br>Cuéntame qué te quita más tiempo y te responderé con una propuesta concreta.',
+    kWa: 'Escríbeme por WhatsApp', kTel: 'Llamar', wTime: 'suelo responder en menos de una hora', wMsg: '¡Hola! Estaré encantada de ayudarte.<br>Cuéntame a qué se dedica tu empresa y qué te quita más tiempo.',
+    wText: 'Hola, me gustaría hablar sobre un asistente de IA para mi empresa.', wSend: 'Enviar por WhatsApp',
+  },
+  en: {
+    title: 'my.ai studio · AI assistants for businesses',
+    nav: 'Book a call', badge: 'AI assistants for businesses', h1: 'My AI. <span>Your time.</span>',
+    lead: 'AI assistants that take over the repetitive work in your business.<br>Simple, practical and free of tech jargon.',
+    cta1: 'Solutions for your business', cta2: 'Talk to the assistant',
+    zM: 'Services', zH: 'What I can automate in your business', zS: 'Three areas where businesses lose the most time.<br>Every solution is tailored to the way you work.',
+    j1h: 'Customer service', j1p: 'Replies to messages and calls within seconds, even after hours.<br>Unusual cases are passed on to you.',
+    j2h: 'Bookings and calendar', j2p: 'Booking, rescheduling and confirming appointments.<br>Reminders that cut no-shows.',
+    j3h: 'Documents and email', j3p: 'A sorted inbox and ready-made reply drafts.<br>Invoices reach your accountant every month.',
+    bM: 'For your industry', bH: 'Type in your industry', bS: 'See exactly what I can improve in your business.<br>Tick what you need and I will prepare a proposal.',
+    bPh: 'e.g. beauty salon, restaurant, car repair…', bAria: 'Your industry',
+    chips: ['beauty salon', 'clinic', 'restaurant', 'online shop', 'car repair', 'accounting', 'renovation', 'fitness', 'holiday rental', 'freelancer'],
+    miss: q => `I don’t have a ready list for <b>“${q}”</b> yet. These work in any business, and we can tailor the rest in a short call.`,
+    any: 'For any business', tick: 'Click to select what you need.', save: 'you can win back every week', perW: h => `⏱ approx. ${h} h per week`,
+    selNone: 'Select the ideas you like and I will prepare a concrete proposal.', sel: (n, h) => `Selected: <b>${n}</b> · approx. <b>${h} h</b> per week in total`, ask: 'Request a proposal',
+    mailSubj: 'Proposal for my business: ', mailHi: 'Hi Gosia,', mailInd: 'My industry: ', mailWant: 'I’m interested in:', mailNone: 'I’d like to talk about what you could do for my business.', mailBye: 'Best regards,',
+    cM: 'Live demo', cH: 'Talk to the assistant', cS: 'Type a question or tap the microphone and ask out loud.<br>The assistant will answer, out loud too.', cHint: 'Try: “Do you have a free slot on Friday?”',
+    aName: 'Business assistant', aOn: '● online', aPh: 'Type your question…', listen: 'Listening…', micNo: 'Voice questions work in Chrome and Edge. You can type here and still hear the answer.', micDeny: 'Allow the browser to use the microphone (padlock icon next to the address).', micErr: 'I didn’t catch that. Try again or type your question.',
+    fM: 'FAQ', fH: 'Common concerns', fS: 'These are the questions I hear most before we start working together.<br>Click to see the answer.', fShow: 'show answer',
+    fears: [
+      ['“I’m not a tech person”', 'You don’t need to be.', 'I take care of the setup. You get a ready-to-use tool and short instructions.'],
+      ['“AI will sound artificial”', 'The assistant writes in your style.', 'I teach it your tone, your services and your prices. Clients get natural, to-the-point replies.'],
+      ['“It must be expensive”', 'We start with one solution.', 'We begin with whatever saves you time fastest. Next steps only once you see results.'],
+      ['“What about data security?”', 'Your data stays under control.', 'Two-factor authentication, backups and access only to what is strictly needed.'],
+      ['“I don’t have time for setup”', 'One conversation is enough.', 'About 15 minutes to start, I prepare the rest myself. The first version usually runs within a week.'],
+      ['“My clients speak different languages”', 'Not a problem at all.', 'The assistant handles Polish, Spanish, English and many other languages. I run a business in Spain myself.'] ],
+    eH: 'Let’s talk<br><span>about your business.</span>', eP: 'I’m Gosia and I help businesses save time with AI.<br>Tell me what takes up most of your time and I’ll reply with a concrete proposal.',
+    kWa: 'Message me on WhatsApp', kTel: 'Call', wTime: 'I usually reply within an hour', wMsg: 'Hello! Happy to help.<br>Tell me what your business does and what takes up most of your time.',
+    wText: 'Hello, I’d like to talk about an AI assistant for my business.', wSend: 'Send on WhatsApp',
+  },
+};
 
-  // ===== wyszukiwarka branży: k = słowa kluczowe (bez polskich znaków), i = propozycje [ikona, tytuł, opis, godzin tygodniowo] =====
-  const BR = [
-    { n: 'Salon beauty i fryzjer', chip: 'salon beauty', k: ['salon', 'fryzjer', 'kosmety', 'beauty', 'paznok', 'manicure', 'barber', 'rzesy', 'brwi', 'makijaz', 'spa', 'masaz', 'tatuaz', 'wizaz', 'stylist'], i: [
-      ['📅', 'Rezerwacja wizyt 24/7', 'Klientka sama wybiera usługę i godzinę przez Instagram, WhatsApp albo stronę. Wizyta trafia prosto do kalendarza.', 4],
-      ['🔔', 'Przypomnienia o wizycie', 'SMS lub WhatsApp dzień wcześniej z przyciskiem „potwierdzam / przekładam”. Mniej pustych okienek.', 2],
-      ['💬', 'Odpowiedzi na DM-y', 'Asystent odpowiada na „ile kosztuje”, „macie wolne w sobotę?” i wysyła cennik w Twoim stylu.', 4],
-      ['📸', 'Posty z Twoich zdjęć', 'Wrzucasz zdjęcia efektów, a AI pisze opis, hashtagi i planuje publikację na cały tydzień.', 3],
-      ['🎂', 'Powroty klientek', 'Automatyczna wiadomość po 5 tygodniach („czas na odświeżenie?”) i życzenia urodzinowe z rabatem.', 1],
-      ['⭐', 'Prośba o opinię', 'Po wizycie klientka dostaje link do opinii Google. Więcej gwiazdek bez proszenia.', 1] ] },
-    { n: 'Gabinet: lekarz, dentysta, fizjo, psycholog', chip: 'gabinet', k: ['gabinet', 'lekarz', 'dentyst', 'stomatolog', 'fizjo', 'psycholog', 'terapeut', 'dietety', 'rehabilit', 'klinik', 'medycz', 'przychodni', 'ortodont', 'osteopat', 'logoped'], i: [
-      ['📞', 'Sekretarka AI przy telefonie', 'Odbiera, gdy przyjmujesz pacjenta. Umawia, przekłada i odwołuje wizyty w kalendarzu.', 6],
-      ['🔔', 'Przypomnienia i potwierdzenia', 'Pacjent dostaje przypomnienie z prośbą o potwierdzenie. Zwolnione terminy od razu trafiają do listy oczekujących.', 3],
-      ['📝', 'Ankieta przed wizytą', 'Pacjent wypełnia wywiad online przed przyjściem. Ty dostajesz czytelne podsumowanie.', 2],
-      ['🗣️', 'Notatki z wizyty z dyktowania', 'Mówisz kilka zdań po wizycie, a AI robi z tego uporządkowaną notatkę.', 3],
-      ['💬', 'Odpowiedzi na częste pytania', 'Ceny, dojazd, przygotowanie do zabiegu, w kilku językach. Trudne pytania przekazywane Tobie.', 2],
-      ['🧾', 'Faktury do księgowej', 'Faktury i paragony same trafiają do folderu i co miesiąc wychodzą do biura rachunkowego.', 1] ] },
-    { n: 'Restauracja, kawiarnia, catering', chip: 'restauracja', k: ['restaur', 'kawiar', 'bistro', 'bar', 'pizz', 'cater', 'gastro', 'cukier', 'piekar', 'food', 'kuchni', 'lodziar', 'sushi', 'kebab', 'pub', 'cafe'], i: [
-      ['🪑', 'Rezerwacje stolików', 'Przez telefon, Instagram i stronę, z potwierdzeniem i przypomnieniem dla gościa.', 4],
-      ['🍝', 'Menu dnia w 5 minut', 'Robisz zdjęcie tablicy, a AI publikuje ładny post, story i aktualizuje menu na stronie.', 3],
-      ['💬', 'Odpowiedzi o godziny, alergeny i dostawy', 'Asystent zna menu, alergeny i godziny otwarcia. Odpowiada w kilku językach.', 3],
-      ['📦', 'Zamówienia u dostawców', 'Lista braków z kuchni zamienia się w gotowe zamówienie wysłane do hurtowni.', 2],
-      ['⭐', 'Odpowiedzi na opinie', 'AI przygotowuje uprzejme odpowiedzi na opinie Google i TripAdvisor do Twojej akceptacji.', 1],
-      ['🎉', 'Zapytania o imprezy', 'Formularz na wesela, urodziny i firmówki, który od razu liczy wstępną ofertę.', 2] ] },
-    { n: 'Sklep stacjonarny i butik', chip: 'sklep', k: ['sklep', 'butik', 'boutique', 'odziez', 'ksiegar', 'zabawk', 'jubiler', 'optyk', 'drogeri', 'apteka', 'galanter', 'obuwi', 'monopol', 'spozyw'], i: [
-      ['💬', 'Odpowiedzi na „czy macie…?”', 'Asystent na Instagramie i WhatsAppie zna asortyment i godziny otwarcia.', 3],
-      ['📸', 'Nowości na Instagramie', 'Zdjęcie z telefonu zamienia się w post z opisem, ceną i hashtagami.', 3],
-      ['📋', 'Stany i zamówienia', 'Prosty arkusz, który przypomina, czego brakuje, i przygotowuje zamówienie do hurtowni.', 2],
-      ['🎁', 'Karta stałego klienta', 'Klienci zbierają punkty w telefonie i dostają wiadomość o promocjach.', 1],
-      ['🧾', 'Faktury do księgowej', 'Faktury od dostawców same lądują w jednym folderze i co miesiąc u księgowej.', 1] ] },
-    { n: 'Sklep internetowy', chip: 'sklep online', k: ['sklep', 'sklep internet', 'e-commerce', 'ecommerce', 'shopify', 'woocommerce', 'allegro', 'etsy', 'online', 'internetow', 'dropship', 'amazon', 'vinted'], i: [
-      ['📦', '„Gdzie jest moja paczka?”', 'Asystent sprawdza status zamówienia i odpowiada klientowi sam, o każdej porze.', 5],
-      ['✍️', 'Opisy produktów', 'Ze zdjęcia i kilku słów AI pisze opis, tytuł i słowa kluczowe, także w innych językach.', 4],
-      ['↩️', 'Zwroty i reklamacje', 'Klient wypełnia prosty formularz, a Ty dostajesz gotową sprawę do kliknięcia.', 2],
-      ['🛒', 'Porzucone koszyki', 'Przypomnienie z miłą wiadomością odzyskuje część sprzedaży bez Twojej pracy.', 1],
-      ['📊', 'Raport tygodniowy', 'Jedna wiadomość w poniedziałek: co się sprzedało, czego brakuje, co zamówić.', 2],
-      ['📣', 'Newsletter i posty', 'AI przygotowuje kampanię z nowości i promocji, Ty tylko zatwierdzasz.', 3] ] },
-    { n: 'Warsztat i serwis', chip: 'warsztat', k: ['warsztat', 'mechanik', 'samochod', 'auto', 'wulkaniz', 'serwis', 'lakiern', 'blachar', 'rower', 'naprawa', 'motocykl', 'detailing', 'myjni'], i: [
-      ['📞', 'Telefon, który nie przerywa pracy', 'Sekretarka AI odbiera, gdy masz ręce w smarze. Zapisuje auto, usterkę i termin.', 5],
-      ['📲', 'SMS: „auto gotowe”', 'Klient dostaje wiadomość ze statusem i kwotą, bez dzwonienia do Ciebie.', 2],
-      ['🧮', 'Szybka wycena', 'Opisujesz naprawę głosem, AI układa kosztorys i wysyła go klientowi do akceptacji.', 3],
-      ['🛞', 'Przypomnienia sezonowe', 'Wymiana opon, przegląd, olej. Klienci sami wracają na czas.', 1],
-      ['🧾', 'Faktury i części', 'Faktury za części same trafiają do folderu i do księgowej.', 1] ] },
-    { n: 'Apartamenty, wynajem, hotel', chip: 'wynajem', k: ['apartam', 'wynaj', 'hotel', 'hostel', 'pensjonat', 'airbnb', 'booking', 'nocleg', 'turyst', 'agroturyst', 'domki', 'kemping', 'camping', 'villa', 'willa'], i: [
-      ['🌍', 'Odpowiedzi gościom w ich języku', 'Wi-Fi, dojazd, zameldowanie, polecane miejsca. Asystent odpowiada od razu, 24/7.', 5],
-      ['🔑', 'Automatyczne instrukcje przyjazdu', 'Przed przyjazdem gość dostaje kod, mapę i zasady domu.', 2],
-      ['🧹', 'Plan sprzątania', 'Ekipa sprzątająca dostaje grafik od razu po nowej rezerwacji.', 2],
-      ['⭐', 'Opinie po pobycie', 'Podziękowanie i prośba o opinię wysyłane same po wymeldowaniu.', 1],
-      ['🧾', 'Rozliczenia i IVA', 'Wpływy i faktury uporządkowane co kwartał dla gestorii.', 2] ] },
-    { n: 'Biuro rachunkowe, kancelaria', chip: 'biuro', k: ['biuro', 'ksiegow', 'rachunk', 'gestor', 'podatk', 'kadr', 'kancelari', 'prawnik', 'adwokat', 'radca', 'notar', 'doradca', 'ubezpiecz', 'tlumacz'], i: [
-      ['📥', 'Zbieranie dokumentów od klientów', 'Klienci wrzucają faktury przez prosty link. System przypomina tym, którzy zapomnieli.', 5],
-      ['🔎', 'Odczyt faktur', 'AI odczytuje dane z faktur i paragonów i układa je w tabeli gotowej do księgowania.', 6],
-      ['📧', 'Sortowanie poczty', 'Maile posegregowane według klienta i pilności, z gotowymi szkicami odpowiedzi.', 4],
-      ['📅', 'Terminarz klientów', 'Klienci dostają automatyczne przypomnienia o terminach podatkowych.', 2],
-      ['📄', 'Szablony pism', 'Typowe pisma i odpowiedzi przygotowane w kilka sekund do Twojej poprawki.', 3] ] },
-    { n: 'Nieruchomości', chip: 'nieruchomości', k: ['nieruchom', 'posrednik', 'agent', 'agencja', 'mieszkani', 'deweloper', 'inmobiliari', 'zarzadca'], i: [
-      ['🏠', 'Opisy ofert', 'Ze zdjęć i kilku danych AI pisze atrakcyjny opis po polsku, hiszpańsku i angielsku.', 3],
-      ['💬', 'Pierwszy kontakt z zainteresowanymi', 'Asystent odpowiada na pytania o ofertę i umawia oglądanie.', 4],
-      ['🎯', 'Dopasowanie ofert', 'Nowa oferta trafia od razu do klientów, którzy szukają właśnie takiej.', 2],
-      ['📋', 'Lejek klientów', 'Wszystkie kontakty w jednym miejscu, z przypomnieniem, do kogo zadzwonić.', 2] ] },
-    { n: 'Budowlanka i fachowcy', chip: 'remonty', k: ['budow', 'remont', 'hydraul', 'elektryk', 'stolar', 'glazur', 'malarz', 'dekarz', 'ogrod', 'instalat', 'wykonczen', 'fachow', 'architekt', 'projektant wnetrz', 'klimatyz', 'fotowolt'], i: [
-      ['📸', 'Zapytania ze zdjęciem', 'Klient wysyła zdjęcie i opis, a Ty dostajesz uporządkowane zlecenie zamiast 10 SMS-ów.', 3],
-      ['🧮', 'Szybkie kosztorysy', 'Dyktujesz zakres prac, AI układa czytelny kosztorys z Twoimi stawkami.', 4],
-      ['📞', 'Odbieranie telefonów na budowie', 'Sekretarka AI zapisuje, kto dzwonił i po co, oraz proponuje termin oględzin.', 4],
-      ['📅', 'Harmonogram ekipy', 'Wszyscy wiedzą, kto, gdzie i kiedy. Zmiany idą do ekipy jedną wiadomością.', 2],
-      ['🏗️', 'Portfolio z realizacji', 'Zdjęcia przed i po zamieniają się w posty i galerię na stronie.', 2] ] },
-    { n: 'Fitness, joga, trener', chip: 'fitness', k: ['fitness', 'trener', 'silown', 'joga', 'yoga', 'pilates', 'studio', 'taniec', 'tanc', 'crossfit', 'sport', 'basen', 'personal', 'sztuki walki'], i: [
-      ['📅', 'Zapisy na zajęcia', 'Klienci zapisują się i wypisują sami. Lista rezerwowa uzupełnia się automatycznie.', 4],
-      ['💳', 'Karnety i płatności', 'Przypomnienia o kończącym się karnecie i link do płatności.', 2],
-      ['🥗', 'Plany dla podopiecznych', 'AI przygotowuje szkic planu treningu lub diety, który Ty tylko poprawiasz.', 4],
-      ['📲', 'Motywacja między treningami', 'Krótkie wiadomości i przypomnienia, które trzymają klientów przy Tobie.', 1],
-      ['🎬', 'Rolki z treningów', 'Nagranie z telefonu zamienia się w rolkę z napisami.', 3] ] },
-    { n: 'Szkoła, kursy, korepetycje', chip: 'kursy', k: ['szkol', 'kurs', 'korepet', 'nauczyc', 'lekcj', 'jezyk', 'edukac', 'przedszkol', 'zlobek', 'warsztaty', 'szkolen', 'akademi', 'muzyk'], i: [
-      ['📝', 'Zapisy i grupy', 'Formularz zapisów, który sam dzieli uczniów na grupy i wysyła potwierdzenia.', 3],
-      ['💬', 'Odpowiedzi rodzicom', 'Asystent odpowiada na pytania o plan, ceny i nieobecności.', 3],
-      ['📚', 'Materiały do lekcji', 'AI przygotowuje ćwiczenia, testy i karty pracy dopasowane do poziomu.', 4],
-      ['💳', 'Przypomnienia o płatnościach', 'Uprzejme przypomnienia wysyłane same, bez niezręcznych rozmów.', 1] ] },
-    { n: 'Fotograf, wideo, eventy, śluby', chip: 'eventy', k: ['fotograf', 'wideo', 'video', 'film', 'event', 'wesel', 'slub', 'dj', 'wedding', 'animator', 'dekorac', 'organizac'], i: [
-      ['📩', 'Zapytania o termin', 'Asystent od razu sprawdza wolną datę i wysyła ofertę z cennikiem.', 3],
-      ['📄', 'Umowy i zaliczki', 'Umowa z danymi klienta wypełnia się sama. Link do zaliczki leci razem z nią.', 2],
-      ['🗓️', 'Przypomnienia przed eventem', 'Klient dostaje listę ustaleń i plan dnia. Ty dostajesz checklistę.', 1],
-      ['🖼️', 'Wybór zdjęć i opisy', 'AI pomaga przy selekcji i pisze opisy do portfolio i social mediów.', 3] ] },
-    { n: 'Zwierzęta: weterynarz, groomer, hotel', chip: 'zwierzęta', k: ['weteryn', 'groom', 'zwierz', 'pies', 'psy', 'kot', 'koty', 'behawior', 'zoolog', 'hotel dla'], i: [
-      ['📅', 'Umawianie wizyt', 'Właściciel umawia wizytę 24/7, a przypomnienie przychodzi samo.', 3],
-      ['💉', 'Przypomnienia o szczepieniach', 'Właściciele dostają wiadomość o szczepieniu i odrobaczaniu na czas.', 1],
-      ['💬', 'Odpowiedzi na częste pytania', 'Przygotowanie do zabiegu, ceny, dojazd. Pilne sprawy idą od razu do Ciebie.', 2],
-      ['📸', 'Zdjęcia dla właścicieli', 'Krótka relacja ze zdjęciem z pobytu lub strzyżenia, wysyłana jednym kliknięciem.', 1] ] },
-    { n: 'Sprzątanie i usługi domowe', chip: 'sprzątanie', k: ['sprzat', 'clean', 'pranie', 'pralni', 'opiek', 'niani', 'przeprowadz', 'ogrodnik', 'zlota raczka', 'czyszcz'], i: [
-      ['🧮', 'Wycena online', 'Klient podaje metraż i zakres, a wycena przychodzi w minutę.', 3],
-      ['📅', 'Grafik ekipy', 'Zlecenia same układają się w plan dnia z adresami dla każdej osoby.', 3],
-      ['🔁', 'Stałe zlecenia', 'Cykliczne sprzątania z przypomnieniem dla klienta i ekipy.', 1],
-      ['⭐', 'Opinie po usłudze', 'Prośba o opinię wysyłana sama po każdym zleceniu.', 1] ] },
-    { n: 'Coach, konsultant, freelancer', chip: 'freelancer', k: ['coach', 'konsult', 'freelanc', 'doradz', 'mentor', 'grafik', 'copywrit', 'marketing', 'programist', 'wirtualna asyst', 'influenc', 'tworca', 'trener biznes', 'szkoleniow'], i: [
-      ['🗓️', 'Umawianie konsultacji', 'Link do kalendarza z płatnością z góry. Koniec z ustalaniem terminu w 8 mailach.', 3],
-      ['🗣️', 'Notatki ze spotkań', 'Nagranie rozmowy zamienia się w notatkę z ustaleniami i zadaniami.', 3],
-      ['✍️', 'Treści z jednego nagrania', 'Z jednego wideo powstają posty, newsletter i rolki.', 4],
-      ['📄', 'Oferty i faktury', 'Oferta z szablonu w 2 minuty. Faktura i przypomnienie o płatności wychodzą same.', 2] ] },
-    { n: 'Kwiaciarnia i rękodzieło', chip: 'kwiaciarnia', k: ['kwiat', 'kwiac', 'florys', 'rekodziel', 'handmade', 'ceramik', 'bizuter', 'swiec', 'pracowni', 'krawc', 'szyc'], i: [
-      ['💐', 'Zamówienia przez czat', 'Klient wybiera bukiet lub produkt, termin i adres w rozmowie z asystentem.', 3],
-      ['📸', 'Katalog ze zdjęć', 'Zdjęcia z telefonu zamieniają się w katalog z opisami i cenami.', 2],
-      ['🎁', 'Przypomnienia o okazjach', 'Klienci dostają wiadomość przed Dniem Matki, Walentynkami albo rocznicą.', 1],
-      ['📣', 'Posty na cały tydzień', 'AI planuje publikacje z Twoich prac, Ty tylko zatwierdzasz.', 3] ] },
-  ];
-  const BASE = [
-    ['💬', 'Asystent, który odpisuje klientom', 'Odpowiada na najczęstsze pytania w Twoim stylu i w kilku językach. Trudne sprawy przekazuje Tobie.', 4],
-    ['📅', 'Terminy i przypomnienia', 'Klienci umawiają się sami, a przypomnienia wychodzą automatycznie.', 3],
-    ['📧', 'Porządek w poczcie', 'Maile posortowane przed śniadaniem, z gotowymi szkicami odpowiedzi.', 3],
-    ['🧾', 'Faktury do księgowej', 'Faktury same trafiają do folderu i co miesiąc wychodzą do biura rachunkowego.', 1],
-    ['📣', 'Posty i rolki', 'Ze zdjęć i nagrań z telefonu powstają gotowe posty na cały tydzień.', 3],
-  ];
-  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').trim();
-  function match(q) {
-    q = norm(q); if (q.length < 3) return null;
-    let best = null, score = 0;
-    BR.forEach(b => { const s = b.k.reduce((a, k) => a + (q.includes(k) ? k.length + 10 : k.includes(q) ? q.length : 0), 0); if (s > score) { score = s; best = b; } });
-    return best;
+/* =====================================================================
+   2) WYSZUKIWARKA BRANŻ: k = słowa kluczowe (PL, ES, EN, bez polskich znaków),
+      i = propozycje PL [ikona, tytuł, opis, godzin tygodniowo], es/en = tłumaczenia
+   ===================================================================== */
+const BR = [
+  { n: 'Salon beauty i fryzjer', k: ['salon', 'fryzjer', 'kosmety', 'beauty', 'paznok', 'manicure', 'barber', 'rzesy', 'brwi', 'makijaz', 'spa', 'masaz', 'tatuaz', 'wizaz', 'stylist', 'peluquer', 'estetica', 'unas', 'belleza', 'hair', 'nail', 'lash'], i: [
+    ['📅', 'Rezerwacja wizyt 24/7', 'Klientka sama wybiera usługę i godzinę przez Instagram, WhatsApp albo stronę. Wizyta trafia prosto do kalendarza.', 4],
+    ['🔔', 'Przypomnienia o wizycie', 'SMS lub WhatsApp dzień wcześniej z przyciskiem „potwierdzam / przekładam”. Mniej pustych okienek.', 2],
+    ['💬', 'Odpowiedzi na DM-y', 'Asystent odpowiada na „ile kosztuje”, „macie wolne w sobotę?” i wysyła cennik w Twoim stylu.', 4],
+    ['📸', 'Posty z Twoich zdjęć', 'Wrzucasz zdjęcia efektów, a AI pisze opis, hashtagi i planuje publikację na cały tydzień.', 3],
+    ['🎂', 'Powroty klientek', 'Automatyczna wiadomość po 5 tygodniach („czas na odświeżenie?”) i życzenia urodzinowe z rabatem.', 1],
+    ['⭐', 'Prośba o opinię', 'Po wizycie klientka dostaje link do opinii Google. Więcej gwiazdek bez proszenia.', 1] ],
+    es: ['Salón de belleza y peluquería', [['Reservas 24/7', 'La clienta elige servicio y hora por Instagram, WhatsApp o la web. La cita entra directamente en la agenda.'], ['Recordatorios de cita', 'SMS o WhatsApp el día antes con botón «confirmo / cambio». Menos huecos vacíos.'], ['Respuestas a mensajes directos', 'El asistente responde a «¿cuánto cuesta?» o «¿tenéis hueco el sábado?» y envía la lista de precios con tu estilo.'], ['Publicaciones con tus fotos', 'Subes fotos de tus trabajos y la IA escribe el texto, los hashtags y programa toda la semana.'], ['Clientas que vuelven', 'Mensaje automático a las 5 semanas («¿toca retoque?») y felicitación de cumpleaños con descuento.'], ['Petición de reseña', 'Tras la cita, la clienta recibe el enlace a las reseñas de Google. Más estrellas sin pedirlas.']]],
+    en: ['Beauty salon and hairdresser', [['Bookings 24/7', 'Clients choose a service and time via Instagram, WhatsApp or your website. The appointment goes straight into your calendar.'], ['Appointment reminders', 'SMS or WhatsApp the day before with a “confirm / reschedule” button. Fewer empty slots.'], ['Replies to DMs', 'The assistant answers “how much is it?” or “any slots on Saturday?” and sends your price list in your style.'], ['Posts from your photos', 'Upload photos of your work and AI writes captions and hashtags and schedules the whole week.'], ['Returning clients', 'An automatic message after 5 weeks (“time for a refresh?”) and birthday wishes with a discount.'], ['Review requests', 'After the visit, clients get a link to your Google reviews. More stars without asking.']]] },
+  { n: 'Gabinet: lekarz, dentysta, fizjo, psycholog', k: ['gabinet', 'lekarz', 'dentyst', 'stomatolog', 'fizjo', 'psycholog', 'terapeut', 'dietety', 'rehabilit', 'klinik', 'medycz', 'przychodni', 'ortodont', 'osteopat', 'logoped', 'medico', 'clinica', 'consulta', 'dentista', 'fisioterap', 'nutricion', 'doctor', 'dentist', 'physio', 'therap', 'clinic'], i: [
+    ['📞', 'Sekretarka AI przy telefonie', 'Odbiera, gdy przyjmujesz pacjenta. Umawia, przekłada i odwołuje wizyty w kalendarzu.', 6],
+    ['🔔', 'Przypomnienia i potwierdzenia', 'Pacjent dostaje przypomnienie z prośbą o potwierdzenie. Zwolnione terminy od razu trafiają do listy oczekujących.', 3],
+    ['📝', 'Ankieta przed wizytą', 'Pacjent wypełnia wywiad online przed przyjściem. Ty dostajesz czytelne podsumowanie.', 2],
+    ['🗣️', 'Notatki z wizyty z dyktowania', 'Mówisz kilka zdań po wizycie, a AI robi z tego uporządkowaną notatkę.', 3],
+    ['💬', 'Odpowiedzi na częste pytania', 'Ceny, dojazd, przygotowanie do zabiegu, w kilku językach. Trudne pytania przekazywane Tobie.', 2],
+    ['🧾', 'Faktury do księgowej', 'Faktury i paragony same trafiają do folderu i co miesiąc wychodzą do biura rachunkowego.', 1] ],
+    es: ['Consulta: médico, dentista, fisio, psicólogo', [['Secretaria IA al teléfono', 'Contesta mientras atiendes a un paciente. Reserva, cambia y cancela citas en la agenda.'], ['Recordatorios y confirmaciones', 'El paciente recibe un recordatorio y confirma. Los huecos libres pasan enseguida a la lista de espera.'], ['Cuestionario previo', 'El paciente rellena la anamnesis online antes de venir. Tú recibes un resumen claro.'], ['Notas dictadas', 'Dices unas frases tras la consulta y la IA las convierte en una nota ordenada.'], ['Respuestas a preguntas frecuentes', 'Precios, cómo llegar, preparación para el tratamiento, en varios idiomas. Las preguntas difíciles te llegan a ti.'], ['Facturas a la gestoría', 'Facturas y tiques van solos a una carpeta y cada mes a tu gestoría.']]],
+    en: ['Practice: doctor, dentist, physio, psychologist', [['AI receptionist on the phone', 'Answers while you are with a patient. Books, reschedules and cancels appointments in your calendar.'], ['Reminders and confirmations', 'Patients get a reminder asking them to confirm. Freed-up slots go straight to the waiting list.'], ['Pre-visit questionnaire', 'Patients fill in their history online before coming in. You get a clear summary.'], ['Dictated visit notes', 'Say a few sentences after the visit and AI turns them into a tidy note.'], ['Answers to common questions', 'Prices, directions, treatment preparation, in several languages. Difficult questions are passed to you.'], ['Invoices to your accountant', 'Invoices and receipts land in one folder and go to your accountant every month.']]] },
+  { n: 'Restauracja, kawiarnia, catering', k: ['restaur', 'kawiar', 'bistro', 'bar', 'pizz', 'cater', 'gastro', 'cukier', 'piekar', 'food', 'kuchni', 'lodziar', 'sushi', 'kebab', 'pub', 'cafe', 'cafeteria', 'panader', 'pasteler', 'heladeria', 'coffee', 'bakery'], i: [
+    ['🪑', 'Rezerwacje stolików', 'Przez telefon, Instagram i stronę, z potwierdzeniem i przypomnieniem dla gościa.', 4],
+    ['🍝', 'Menu dnia w 5 minut', 'Robisz zdjęcie tablicy, a AI publikuje ładny post, story i aktualizuje menu na stronie.', 3],
+    ['💬', 'Odpowiedzi o godziny, alergeny i dostawy', 'Asystent zna menu, alergeny i godziny otwarcia. Odpowiada w kilku językach.', 3],
+    ['📦', 'Zamówienia u dostawców', 'Lista braków z kuchni zamienia się w gotowe zamówienie wysłane do hurtowni.', 2],
+    ['⭐', 'Odpowiedzi na opinie', 'AI przygotowuje uprzejme odpowiedzi na opinie Google i TripAdvisor do Twojej akceptacji.', 1],
+    ['🎉', 'Zapytania o imprezy', 'Formularz na wesela, urodziny i firmówki, który od razu liczy wstępną ofertę.', 2] ],
+    es: ['Restaurante, cafetería, catering', [['Reservas de mesa', 'Por teléfono, Instagram y la web, con confirmación y recordatorio para el cliente.'], ['Menú del día en 5 minutos', 'Haces una foto de la pizarra y la IA publica un post, una story y actualiza el menú en la web.'], ['Horarios, alérgenos y envíos', 'El asistente conoce el menú, los alérgenos y el horario. Responde en varios idiomas.'], ['Pedidos a proveedores', 'La lista de lo que falta en cocina se convierte en un pedido listo para el mayorista.'], ['Respuestas a reseñas', 'La IA prepara respuestas amables a las reseñas de Google y TripAdvisor para que las apruebes.'], ['Consultas para eventos', 'Un formulario para bodas, cumpleaños y cenas de empresa que calcula al momento un presupuesto inicial.']]],
+    en: ['Restaurant, café, catering', [['Table bookings', 'By phone, Instagram and your website, with confirmation and a reminder for the guest.'], ['Daily menu in 5 minutes', 'Snap a photo of the board and AI publishes a post and a story and updates the menu on your website.'], ['Opening hours, allergens and delivery', 'The assistant knows your menu, allergens and opening hours. It replies in several languages.'], ['Supplier orders', 'The kitchen shortage list turns into a ready order sent to the wholesaler.'], ['Replies to reviews', 'AI drafts polite replies to Google and TripAdvisor reviews for your approval.'], ['Event enquiries', 'A form for weddings, birthdays and company dinners that instantly calculates an initial quote.']]] },
+  { n: 'Sklep stacjonarny i butik', k: ['sklep', 'butik', 'boutique', 'odziez', 'ksiegar', 'zabawk', 'jubiler', 'optyk', 'drogeri', 'apteka', 'galanter', 'obuwi', 'monopol', 'spozyw', 'tienda', 'ropa', 'zapater', 'joyeria', 'shop', 'store', 'retail'], i: [
+    ['💬', 'Odpowiedzi na „czy macie…?”', 'Asystent na Instagramie i WhatsAppie zna asortyment i godziny otwarcia.', 3],
+    ['📸', 'Nowości na Instagramie', 'Zdjęcie z telefonu zamienia się w post z opisem, ceną i hashtagami.', 3],
+    ['📋', 'Stany i zamówienia', 'Prosty arkusz, który przypomina, czego brakuje, i przygotowuje zamówienie do hurtowni.', 2],
+    ['🎁', 'Karta stałego klienta', 'Klienci zbierają punkty w telefonie i dostają wiadomość o promocjach.', 1],
+    ['🧾', 'Faktury do księgowej', 'Faktury od dostawców same lądują w jednym folderze i co miesiąc u księgowej.', 1] ],
+    es: ['Tienda física y boutique', [['Respuestas a «¿tenéis…?»', 'El asistente de Instagram y WhatsApp conoce tu surtido y tu horario.'], ['Novedades en Instagram', 'Una foto del móvil se convierte en un post con descripción, precio y hashtags.'], ['Stock y pedidos', 'Una hoja sencilla que avisa de lo que falta y prepara el pedido al mayorista.'], ['Tarjeta de cliente fiel', 'Los clientes acumulan puntos en el móvil y reciben avisos de promociones.'], ['Facturas a la gestoría', 'Las facturas de proveedores van solas a una carpeta y cada mes a la gestoría.']]],
+    en: ['Shop and boutique', [['Answers to “do you have…?”', 'The Instagram and WhatsApp assistant knows your stock and opening hours.'], ['New arrivals on Instagram', 'A phone photo becomes a post with a description, price and hashtags.'], ['Stock and orders', 'A simple sheet that flags what is running out and prepares the wholesale order.'], ['Loyalty card', 'Customers collect points on their phone and get notified about promotions.'], ['Invoices to your accountant', 'Supplier invoices land in one folder and reach your accountant every month.']]] },
+  { n: 'Sklep internetowy', k: ['sklep', 'sklep internet', 'e-commerce', 'ecommerce', 'shopify', 'woocommerce', 'allegro', 'etsy', 'online', 'internetow', 'dropship', 'amazon', 'vinted', 'tienda online', 'web shop'], i: [
+    ['📦', '„Gdzie jest moja paczka?”', 'Asystent sprawdza status zamówienia i odpowiada klientowi sam, o każdej porze.', 5],
+    ['✍️', 'Opisy produktów', 'Ze zdjęcia i kilku słów AI pisze opis, tytuł i słowa kluczowe, także w innych językach.', 4],
+    ['↩️', 'Zwroty i reklamacje', 'Klient wypełnia prosty formularz, a Ty dostajesz gotową sprawę do kliknięcia.', 2],
+    ['🛒', 'Porzucone koszyki', 'Przypomnienie z miłą wiadomością odzyskuje część sprzedaży bez Twojej pracy.', 1],
+    ['📊', 'Raport tygodniowy', 'Jedna wiadomość w poniedziałek: co się sprzedało, czego brakuje, co zamówić.', 2],
+    ['📣', 'Newsletter i posty', 'AI przygotowuje kampanię z nowości i promocji, Ty tylko zatwierdzasz.', 3] ],
+    es: ['Tienda online', [['«¿Dónde está mi pedido?»', 'El asistente comprueba el estado del pedido y responde al cliente solo, a cualquier hora.'], ['Descripciones de productos', 'A partir de una foto y unas palabras, la IA escribe descripción, título y palabras clave, también en otros idiomas.'], ['Devoluciones y reclamaciones', 'El cliente rellena un formulario sencillo y tú recibes el caso listo para resolver.'], ['Carritos abandonados', 'Un recordatorio amable recupera parte de las ventas sin trabajo por tu parte.'], ['Informe semanal', 'Un mensaje cada lunes: qué se ha vendido, qué falta y qué pedir.'], ['Newsletter y posts', 'La IA prepara campañas con novedades y promociones; tú solo las apruebas.']]],
+    en: ['Online shop', [['“Where is my parcel?”', 'The assistant checks the order status and answers the customer itself, any time of day.'], ['Product descriptions', 'From a photo and a few words, AI writes the description, title and keywords, in other languages too.'], ['Returns and complaints', 'Customers fill in a simple form and you get a case ready to resolve.'], ['Abandoned carts', 'A friendly reminder recovers part of your sales with no work on your side.'], ['Weekly report', 'One message every Monday: what sold, what is missing and what to reorder.'], ['Newsletter and posts', 'AI prepares campaigns with new products and promotions; you just approve them.']]] },
+  { n: 'Warsztat i serwis', k: ['warsztat', 'mechanik', 'samochod', 'auto', 'wulkaniz', 'serwis', 'lakiern', 'blachar', 'rower', 'naprawa', 'motocykl', 'detailing', 'myjni', 'taller', 'mecanic', 'coche', 'garage', 'car repair', 'mechanic', 'bicicleta', 'bike'], i: [
+    ['📞', 'Telefon, który nie przerywa pracy', 'Sekretarka AI odbiera, gdy masz ręce w smarze. Zapisuje auto, usterkę i termin.', 5],
+    ['📲', 'SMS: „auto gotowe”', 'Klient dostaje wiadomość ze statusem i kwotą, bez dzwonienia do Ciebie.', 2],
+    ['🧮', 'Szybka wycena', 'Opisujesz naprawę głosem, AI układa kosztorys i wysyła go klientowi do akceptacji.', 3],
+    ['🛞', 'Przypomnienia sezonowe', 'Wymiana opon, przegląd, olej. Klienci sami wracają na czas.', 1],
+    ['🧾', 'Faktury i części', 'Faktury za części same trafiają do folderu i do księgowej.', 1] ],
+    es: ['Taller y servicio técnico', [['Un teléfono que no interrumpe', 'La secretaria IA contesta cuando tienes las manos ocupadas. Anota el vehículo, la avería y la cita.'], ['SMS: «tu coche está listo»', 'El cliente recibe el estado y el importe sin tener que llamarte.'], ['Presupuesto rápido', 'Describes la reparación de voz y la IA prepara el presupuesto y lo envía al cliente para su aprobación.'], ['Recordatorios de temporada', 'Cambio de neumáticos, ITV, aceite. Los clientes vuelven a tiempo solos.'], ['Facturas y recambios', 'Las facturas de recambios van solas a una carpeta y a la gestoría.']]],
+    en: ['Garage and repair service', [['A phone that doesn’t interrupt your work', 'The AI receptionist answers when your hands are full. It notes the car, the fault and the appointment.'], ['SMS: “your car is ready”', 'The customer gets the status and the amount without calling you.'], ['Quick quotes', 'Describe the repair by voice and AI drafts the quote and sends it to the customer for approval.'], ['Seasonal reminders', 'Tyre changes, inspections, oil. Customers come back on time by themselves.'], ['Invoices and parts', 'Parts invoices land in a folder and go to your accountant.']]] },
+  { n: 'Apartamenty, wynajem, hotel', k: ['apartam', 'wynaj', 'hotel', 'hostel', 'pensjonat', 'airbnb', 'booking', 'nocleg', 'turyst', 'agroturyst', 'domki', 'kemping', 'camping', 'villa', 'willa', 'alquiler', 'rental', 'hostal', 'alojamiento', 'vacacional', 'holiday', 'guest'], i: [
+    ['🌍', 'Odpowiedzi gościom w ich języku', 'Wi-Fi, dojazd, zameldowanie, polecane miejsca. Asystent odpowiada od razu, 24/7.', 5],
+    ['🔑', 'Automatyczne instrukcje przyjazdu', 'Przed przyjazdem gość dostaje kod, mapę i zasady domu.', 2],
+    ['🧹', 'Plan sprzątania', 'Ekipa sprzątająca dostaje grafik od razu po nowej rezerwacji.', 2],
+    ['⭐', 'Opinie po pobycie', 'Podziękowanie i prośba o opinię wysyłane same po wymeldowaniu.', 1],
+    ['🧾', 'Rozliczenia i IVA', 'Wpływy i faktury uporządkowane co kwartał dla gestorii.', 2] ],
+    es: ['Apartamentos, alquiler, hotel', [['Respuestas a huéspedes en su idioma', 'Wi-Fi, cómo llegar, check-in, recomendaciones. El asistente responde al momento, 24/7.'], ['Instrucciones de llegada automáticas', 'Antes de llegar, el huésped recibe el código, el mapa y las normas de la casa.'], ['Plan de limpieza', 'El equipo de limpieza recibe el horario en cuanto entra una reserva nueva.'], ['Reseñas tras la estancia', 'El agradecimiento y la petición de reseña se envían solos tras el check-out.'], ['Cuentas e IVA', 'Ingresos y facturas ordenados cada trimestre para la gestoría.']]],
+    en: ['Apartments, rentals, hotel', [['Replies to guests in their language', 'Wi-Fi, directions, check-in, local tips. The assistant answers instantly, 24/7.'], ['Automatic arrival instructions', 'Before arrival, guests get the door code, a map and the house rules.'], ['Cleaning schedule', 'The cleaning team gets the schedule as soon as a new booking comes in.'], ['Reviews after the stay', 'A thank-you note and review request go out automatically after check-out.'], ['Accounts and VAT', 'Income and invoices organised every quarter for your accountant.']]] },
+  { n: 'Biuro rachunkowe, kancelaria', k: ['biuro', 'ksiegow', 'rachunk', 'gestor', 'podatk', 'kadr', 'kancelari', 'prawnik', 'adwokat', 'radca', 'notar', 'doradca', 'ubezpiecz', 'tlumacz', 'asesoria', 'contabil', 'abogad', 'seguros', 'accountant', 'accounting', 'lawyer', 'law firm', 'office', 'insurance'], i: [
+    ['📥', 'Zbieranie dokumentów od klientów', 'Klienci wrzucają faktury przez prosty link. System przypomina tym, którzy zapomnieli.', 5],
+    ['🔎', 'Odczyt faktur', 'AI odczytuje dane z faktur i paragonów i układa je w tabeli gotowej do księgowania.', 6],
+    ['📧', 'Sortowanie poczty', 'Maile posegregowane według klienta i pilności, z gotowymi szkicami odpowiedzi.', 4],
+    ['📅', 'Terminarz klientów', 'Klienci dostają automatyczne przypomnienia o terminach podatkowych.', 2],
+    ['📄', 'Szablony pism', 'Typowe pisma i odpowiedzi przygotowane w kilka sekund do Twojej poprawki.', 3] ],
+    es: ['Gestoría, asesoría, despacho', [['Recogida de documentos de clientes', 'Los clientes suben sus facturas por un enlace sencillo. El sistema recuerda a quien se olvida.'], ['Lectura de facturas', 'La IA extrae los datos de facturas y tiques y los ordena en una tabla lista para contabilizar.'], ['Clasificación del correo', 'Correos ordenados por cliente y urgencia, con borradores de respuesta listos.'], ['Calendario de clientes', 'Los clientes reciben recordatorios automáticos de los plazos fiscales.'], ['Plantillas de escritos', 'Escritos y respuestas habituales listos en segundos para que los revises.']]],
+    en: ['Accounting firm, law office', [['Collecting client documents', 'Clients upload invoices through a simple link. The system reminds those who forget.'], ['Invoice reading', 'AI extracts data from invoices and receipts into a table ready for bookkeeping.'], ['Email sorting', 'Emails sorted by client and urgency, with reply drafts ready to go.'], ['Client deadlines', 'Clients get automatic reminders about tax deadlines.'], ['Letter templates', 'Standard letters and replies prepared in seconds for your review.']]] },
+  { n: 'Nieruchomości', k: ['nieruchom', 'posrednik', 'agent', 'agencja', 'mieszkani', 'deweloper', 'inmobiliari', 'zarzadca', 'real estate', 'realtor', 'property', 'propiedad'], i: [
+    ['🏠', 'Opisy ofert', 'Ze zdjęć i kilku danych AI pisze atrakcyjny opis po polsku, hiszpańsku i angielsku.', 3],
+    ['💬', 'Pierwszy kontakt z zainteresowanymi', 'Asystent odpowiada na pytania o ofertę i umawia oglądanie.', 4],
+    ['🎯', 'Dopasowanie ofert', 'Nowa oferta trafia od razu do klientów, którzy szukają właśnie takiej.', 2],
+    ['📋', 'Lejek klientów', 'Wszystkie kontakty w jednym miejscu, z przypomnieniem, do kogo zadzwonić.', 2] ],
+    es: ['Inmobiliaria', [['Descripciones de anuncios', 'Con fotos y unos pocos datos, la IA escribe una descripción atractiva en polaco, español e inglés.'], ['Primer contacto con interesados', 'El asistente responde preguntas sobre la oferta y concierta visitas.'], ['Ofertas a medida', 'Cada oferta nueva llega al momento a los clientes que buscan justo eso.'], ['Embudo de clientes', 'Todos los contactos en un solo lugar, con aviso de a quién llamar.']]],
+    en: ['Real estate', [['Listing descriptions', 'From photos and a few details, AI writes an attractive description in Polish, Spanish and English.'], ['First contact with leads', 'The assistant answers questions about the listing and books viewings.'], ['Listing matching', 'Every new listing goes straight to the clients looking for exactly that.'], ['Client pipeline', 'All contacts in one place, with reminders of whom to call.']]] },
+  { n: 'Budowlanka i fachowcy', k: ['budow', 'remont', 'hydraul', 'elektryk', 'stolar', 'glazur', 'malarz', 'dekarz', 'ogrod', 'instalat', 'wykonczen', 'fachow', 'architekt', 'projektant wnetrz', 'klimatyz', 'fotowolt', 'obra', 'reforma', 'fontaner', 'electricist', 'construccion', 'carpinter', 'construction', 'builder', 'plumber', 'electrician', 'renovation'], i: [
+    ['📸', 'Zapytania ze zdjęciem', 'Klient wysyła zdjęcie i opis, a Ty dostajesz uporządkowane zlecenie zamiast 10 SMS-ów.', 3],
+    ['🧮', 'Szybkie kosztorysy', 'Dyktujesz zakres prac, AI układa czytelny kosztorys z Twoimi stawkami.', 4],
+    ['📞', 'Odbieranie telefonów na budowie', 'Sekretarka AI zapisuje, kto dzwonił i po co, oraz proponuje termin oględzin.', 4],
+    ['📅', 'Harmonogram ekipy', 'Wszyscy wiedzą, kto, gdzie i kiedy. Zmiany idą do ekipy jedną wiadomością.', 2],
+    ['🏗️', 'Portfolio z realizacji', 'Zdjęcia przed i po zamieniają się w posty i galerię na stronie.', 2] ],
+    es: ['Obras y profesionales', [['Consultas con foto', 'El cliente envía foto y descripción, y tú recibes un encargo ordenado en lugar de 10 SMS.'], ['Presupuestos rápidos', 'Dictas el alcance de la obra y la IA prepara un presupuesto claro con tus tarifas.'], ['Llamadas en la obra', 'La secretaria IA anota quién llamó y para qué, y propone fecha para la visita.'], ['Planning del equipo', 'Todos saben quién va, dónde y cuándo. Los cambios llegan al equipo en un solo mensaje.'], ['Portfolio de obras', 'Las fotos del antes y el después se convierten en posts y en una galería en la web.']]],
+    en: ['Construction and trades', [['Enquiries with photos', 'Clients send a photo and description, and you get a tidy job request instead of 10 texts.'], ['Fast quotes', 'Dictate the scope of work and AI prepares a clear quote with your rates.'], ['Calls while on site', 'The AI receptionist notes who called and why, and suggests a date for the site visit.'], ['Team schedule', 'Everyone knows who, where and when. Changes reach the team in one message.'], ['Project portfolio', 'Before-and-after photos become posts and a gallery on your website.']]] },
+  { n: 'Fitness, joga, trener', k: ['fitness', 'trener', 'silown', 'joga', 'yoga', 'pilates', 'studio', 'taniec', 'tanc', 'crossfit', 'sport', 'basen', 'personal', 'sztuki walki', 'gimnasio', 'gym', 'entrenador', 'danza', 'dance', 'trainer'], i: [
+    ['📅', 'Zapisy na zajęcia', 'Klienci zapisują się i wypisują sami. Lista rezerwowa uzupełnia się automatycznie.', 4],
+    ['💳', 'Karnety i płatności', 'Przypomnienia o kończącym się karnecie i link do płatności.', 2],
+    ['🥗', 'Plany dla podopiecznych', 'AI przygotowuje szkic planu treningu lub diety, który Ty tylko poprawiasz.', 4],
+    ['📲', 'Motywacja między treningami', 'Krótkie wiadomości i przypomnienia, które trzymają klientów przy Tobie.', 1],
+    ['🎬', 'Rolki z treningów', 'Nagranie z telefonu zamienia się w rolkę z napisami.', 3] ],
+    es: ['Fitness, yoga, entrenador', [['Inscripción a clases', 'Los clientes se apuntan y se borran solos. La lista de espera se completa automáticamente.'], ['Bonos y pagos', 'Avisos cuando el bono está por acabar, con enlace de pago.'], ['Planes para tus clientes', 'La IA prepara un borrador de plan de entrenamiento o dieta que tú solo ajustas.'], ['Motivación entre sesiones', 'Mensajes breves y recordatorios que mantienen a los clientes contigo.'], ['Reels de entrenamientos', 'Un vídeo del móvil se convierte en un reel con subtítulos.']]],
+    en: ['Fitness, yoga, personal trainer', [['Class sign-ups', 'Clients sign up and cancel by themselves. The waiting list fills up automatically.'], ['Passes and payments', 'Reminders when a pass is about to expire, with a payment link.'], ['Plans for your clients', 'AI drafts a training or diet plan that you only fine-tune.'], ['Motivation between sessions', 'Short messages and reminders that keep clients with you.'], ['Workout reels', 'A phone video becomes a reel with subtitles.']]] },
+  { n: 'Szkoła, kursy, korepetycje', k: ['szkol', 'kurs', 'korepet', 'nauczyc', 'lekcj', 'jezyk', 'edukac', 'przedszkol', 'zlobek', 'warsztaty', 'szkolen', 'akademi', 'muzyk', 'escuela', 'academia', 'clases', 'curso', 'profesor', 'school', 'tutor', 'teacher', 'course', 'language'], i: [
+    ['📝', 'Zapisy i grupy', 'Formularz zapisów, który sam dzieli uczniów na grupy i wysyła potwierdzenia.', 3],
+    ['💬', 'Odpowiedzi rodzicom', 'Asystent odpowiada na pytania o plan, ceny i nieobecności.', 3],
+    ['📚', 'Materiały do lekcji', 'AI przygotowuje ćwiczenia, testy i karty pracy dopasowane do poziomu.', 4],
+    ['💳', 'Przypomnienia o płatnościach', 'Uprzejme przypomnienia wysyłane same, bez niezręcznych rozmów.', 1] ],
+    es: ['Escuela, cursos, clases particulares', [['Inscripciones y grupos', 'Un formulario que reparte a los alumnos en grupos y envía las confirmaciones.'], ['Respuestas a las familias', 'El asistente responde sobre horarios, precios y ausencias.'], ['Materiales de clase', 'La IA prepara ejercicios, tests y fichas adaptados al nivel.'], ['Recordatorios de pago', 'Recordatorios amables que se envían solos, sin conversaciones incómodas.']]],
+    en: ['School, courses, tutoring', [['Enrolment and groups', 'A sign-up form that sorts students into groups and sends confirmations.'], ['Replies to parents', 'The assistant answers questions about timetables, prices and absences.'], ['Lesson materials', 'AI prepares exercises, tests and worksheets matched to the level.'], ['Payment reminders', 'Polite reminders sent automatically, without awkward conversations.']]] },
+  { n: 'Fotograf, wideo, eventy, śluby', k: ['fotograf', 'wideo', 'video', 'film', 'event', 'wesel', 'slub', 'dj', 'wedding', 'animator', 'dekorac', 'organizac', 'boda', 'photographer', 'photo'], i: [
+    ['📩', 'Zapytania o termin', 'Asystent od razu sprawdza wolną datę i wysyła ofertę z cennikiem.', 3],
+    ['📄', 'Umowy i zaliczki', 'Umowa z danymi klienta wypełnia się sama. Link do zaliczki leci razem z nią.', 2],
+    ['🗓️', 'Przypomnienia przed eventem', 'Klient dostaje listę ustaleń i plan dnia. Ty dostajesz checklistę.', 1],
+    ['🖼️', 'Wybór zdjęć i opisy', 'AI pomaga przy selekcji i pisze opisy do portfolio i social mediów.', 3] ],
+    es: ['Fotografía, vídeo, eventos, bodas', [['Consultas de fecha', 'El asistente comprueba la fecha libre al momento y envía la oferta con precios.'], ['Contratos y señales', 'El contrato se rellena solo con los datos del cliente y va junto al enlace de pago de la señal.'], ['Recordatorios antes del evento', 'El cliente recibe lo acordado y el plan del día. Tú recibes tu checklist.'], ['Selección de fotos y textos', 'La IA ayuda a seleccionar y escribe textos para tu portfolio y redes.']]],
+    en: ['Photo, video, events, weddings', [['Date enquiries', 'The assistant instantly checks availability and sends an offer with prices.'], ['Contracts and deposits', 'The contract fills itself in with the client details, with a deposit payment link attached.'], ['Pre-event reminders', 'The client gets the agreed details and the day plan. You get a checklist.'], ['Photo selection and captions', 'AI helps with culling and writes captions for your portfolio and social media.']]] },
+  { n: 'Zwierzęta: weterynarz, groomer, hotel', k: ['weteryn', 'groom', 'zwierz', 'pies', 'psy', 'kot', 'koty', 'behawior', 'zoolog', 'hotel dla', 'veterinar', 'mascota', 'perro', 'gato', 'vet', 'pet', 'dog'], i: [
+    ['📅', 'Umawianie wizyt', 'Właściciel umawia wizytę 24/7, a przypomnienie przychodzi samo.', 3],
+    ['💉', 'Przypomnienia o szczepieniach', 'Właściciele dostają wiadomość o szczepieniu i odrobaczaniu na czas.', 1],
+    ['💬', 'Odpowiedzi na częste pytania', 'Przygotowanie do zabiegu, ceny, dojazd. Pilne sprawy idą od razu do Ciebie.', 2],
+    ['📸', 'Zdjęcia dla właścicieli', 'Krótka relacja ze zdjęciem z pobytu lub strzyżenia, wysyłana jednym kliknięciem.', 1] ],
+    es: ['Mascotas: veterinario, peluquería canina, hotel', [['Citas', 'El dueño reserva cita 24/7 y el recordatorio llega solo.'], ['Recordatorios de vacunas', 'Los dueños reciben aviso de vacunas y desparasitación a tiempo.'], ['Respuestas a preguntas frecuentes', 'Preparación para la intervención, precios, cómo llegar. Lo urgente te llega a ti al momento.'], ['Fotos para los dueños', 'Un breve reporte con foto de la estancia o del corte, enviado con un clic.']]],
+    en: ['Pets: vet, groomer, pet hotel', [['Appointments', 'Owners book 24/7 and the reminder arrives automatically.'], ['Vaccination reminders', 'Owners are reminded about vaccinations and deworming on time.'], ['Answers to common questions', 'Procedure preparation, prices, directions. Urgent matters come straight to you.'], ['Photos for owners', 'A short update with a photo from the stay or the groom, sent with one click.']]] },
+  { n: 'Sprzątanie i usługi domowe', k: ['sprzat', 'clean', 'pranie', 'pralni', 'opiek', 'niani', 'przeprowadz', 'ogrodnik', 'zlota raczka', 'czyszcz', 'limpieza', 'housekeep'], i: [
+    ['🧮', 'Wycena online', 'Klient podaje metraż i zakres, a wycena przychodzi w minutę.', 3],
+    ['📅', 'Grafik ekipy', 'Zlecenia same układają się w plan dnia z adresami dla każdej osoby.', 3],
+    ['🔁', 'Stałe zlecenia', 'Cykliczne sprzątania z przypomnieniem dla klienta i ekipy.', 1],
+    ['⭐', 'Opinie po usłudze', 'Prośba o opinię wysyłana sama po każdym zleceniu.', 1] ],
+    es: ['Limpieza y servicios del hogar', [['Presupuesto online', 'El cliente indica metros y servicio, y recibe el presupuesto en un minuto.'], ['Planning del equipo', 'Los encargos se ordenan solos en un plan del día con direcciones para cada persona.'], ['Servicios periódicos', 'Limpiezas recurrentes con recordatorio para el cliente y el equipo.'], ['Reseñas tras el servicio', 'La petición de reseña se envía sola tras cada encargo.']]],
+    en: ['Cleaning and home services', [['Online quote', 'The client enters the size and scope and gets a quote within a minute.'], ['Team schedule', 'Jobs arrange themselves into a daily plan with addresses for each person.'], ['Recurring jobs', 'Regular cleanings with reminders for the client and the team.'], ['Reviews after the job', 'A review request goes out automatically after every job.']]] },
+  { n: 'Coach, konsultant, freelancer', k: ['coach', 'konsult', 'freelanc', 'doradz', 'mentor', 'grafik', 'copywrit', 'marketing', 'programist', 'wirtualna asyst', 'influenc', 'tworca', 'trener biznes', 'szkoleniow', 'consultor', 'autonomo', 'disenador', 'consultant', 'designer'], i: [
+    ['🗓️', 'Umawianie konsultacji', 'Link do kalendarza z płatnością z góry. Koniec z ustalaniem terminu w 8 mailach.', 3],
+    ['🗣️', 'Notatki ze spotkań', 'Nagranie rozmowy zamienia się w notatkę z ustaleniami i zadaniami.', 3],
+    ['✍️', 'Treści z jednego nagrania', 'Z jednego wideo powstają posty, newsletter i rolki.', 4],
+    ['📄', 'Oferty i faktury', 'Oferta z szablonu w 2 minuty. Faktura i przypomnienie o płatności wychodzą same.', 2] ],
+    es: ['Coach, consultor, freelance', [['Reserva de consultas', 'Enlace al calendario con pago por adelantado. Se acabó cuadrar la fecha en 8 correos.'], ['Notas de reuniones', 'La grabación de la reunión se convierte en una nota con acuerdos y tareas.'], ['Contenido de una sola grabación', 'De un vídeo salen posts, newsletter y reels.'], ['Ofertas y facturas', 'Oferta desde plantilla en 2 minutos. La factura y el recordatorio de pago salen solos.']]],
+    en: ['Coach, consultant, freelancer', [['Booking consultations', 'A calendar link with upfront payment. No more agreeing a date over 8 emails.'], ['Meeting notes', 'A call recording becomes a note with decisions and tasks.'], ['Content from one recording', 'One video turns into posts, a newsletter and reels.'], ['Offers and invoices', 'An offer from a template in 2 minutes. The invoice and payment reminder go out automatically.']]] },
+  { n: 'Kwiaciarnia i rękodzieło', k: ['kwiat', 'kwiac', 'florys', 'rekodziel', 'handmade', 'ceramik', 'bizuter', 'swiec', 'pracowni', 'krawc', 'szyc', 'floristeria', 'flores', 'florist', 'flower', 'artesania', 'craft'], i: [
+    ['💐', 'Zamówienia przez czat', 'Klient wybiera bukiet lub produkt, termin i adres w rozmowie z asystentem.', 3],
+    ['📸', 'Katalog ze zdjęć', 'Zdjęcia z telefonu zamieniają się w katalog z opisami i cenami.', 2],
+    ['🎁', 'Przypomnienia o okazjach', 'Klienci dostają wiadomość przed Dniem Matki, Walentynkami albo rocznicą.', 1],
+    ['📣', 'Posty na cały tydzień', 'AI planuje publikacje z Twoich prac, Ty tylko zatwierdzasz.', 3] ],
+    es: ['Floristería y artesanía', [['Pedidos por chat', 'El cliente elige ramo o producto, fecha y dirección hablando con el asistente.'], ['Catálogo desde fotos', 'Las fotos del móvil se convierten en un catálogo con descripciones y precios.'], ['Recordatorios de fechas especiales', 'Los clientes reciben un aviso antes del Día de la Madre, San Valentín o su aniversario.'], ['Posts para toda la semana', 'La IA programa publicaciones con tus trabajos; tú solo las apruebas.']]],
+    en: ['Florist and handmade', [['Orders via chat', 'Customers choose a bouquet or product, date and address while chatting with the assistant.'], ['Catalogue from photos', 'Phone photos become a catalogue with descriptions and prices.'], ['Special date reminders', 'Customers get a message before Mother’s Day, Valentine’s Day or their anniversary.'], ['A week of posts', 'AI schedules posts of your work; you just approve them.']]] },
+];
+const BASE = [
+  ['💬', 'Asystent, który odpisuje klientom', 'Odpowiada na najczęstsze pytania w Twoim stylu i w kilku językach. Trudne sprawy przekazuje Tobie.', 4],
+  ['📅', 'Terminy i przypomnienia', 'Klienci umawiają się sami, a przypomnienia wychodzą automatycznie.', 3],
+  ['📧', 'Porządek w poczcie', 'Maile posortowane przed śniadaniem, z gotowymi szkicami odpowiedzi.', 3],
+  ['🧾', 'Faktury do księgowej', 'Faktury same trafiają do folderu i co miesiąc wychodzą do biura rachunkowego.', 1],
+  ['📣', 'Posty i rolki', 'Ze zdjęć i nagrań z telefonu powstają gotowe posty na cały tydzień.', 3],
+];
+const BASE_T = {
+  es: [['Un asistente que responde a tus clientes', 'Responde a las preguntas más frecuentes con tu estilo y en varios idiomas. Los casos difíciles te llegan a ti.'], ['Citas y recordatorios', 'Los clientes reservan solos y los recordatorios salen automáticamente.'], ['Correo en orden', 'Correos ordenados antes del desayuno, con borradores de respuesta listos.'], ['Facturas a la gestoría', 'Las facturas van solas a una carpeta y cada mes a tu gestoría.'], ['Posts y reels', 'Con fotos y vídeos del móvil se crean publicaciones para toda la semana.']],
+  en: [['An assistant that answers your clients', 'Answers the most common questions in your style and in several languages. Difficult cases are passed to you.'], ['Appointments and reminders', 'Clients book by themselves and reminders go out automatically.'], ['A tidy inbox', 'Emails sorted before breakfast, with reply drafts ready.'], ['Invoices to your accountant', 'Invoices land in one folder and reach your accountant every month.'], ['Posts and reels', 'Photos and videos from your phone turn into posts for the whole week.']],
+};
+
+/* =====================================================================
+   3) ASYSTENT DEMO: rozpoznaje intencję pytania (PL/ES/EN) i odpowiada
+   ===================================================================== */
+const INTENTS = {
+  hello: ['czesc', 'dzien dobry', 'witam', 'hej', 'hola', 'buenas', 'buenos dias', 'hello', 'hi', 'hey', 'good morning'],
+  services: ['zadani', 'co robisz', 'co potrafisz', 'w czym pomo', 'przejac', 'co mozesz', 'uslug', 'que haces', 'que puedes', 'tareas', 'servicio', 'what can you', 'what do you', 'tasks', 'take over', 'services'],
+  ai: ['zauwaz', 'robot', 'sztuczn', 'czlowiek', 'jestes ai', 'notar', 'humano', 'eres una ia', 'human', 'notice', 'are you ai', 'bot'],
+  termin: ['termin', 'wolne', 'wolny', 'wizyt', 'umow', 'rezerw', 'piatek', 'jutro', 'cita', 'hueco', 'reserv', 'viernes', 'appointment', 'book', 'slot', 'friday', 'tomorrow', 'available'],
+  lang: ['jezyk', 'mowisz', 'po polsku', 'hiszpan', 'angiel', 'espanol', 'idioma', 'hablas', 'ingles', 'polaco', 'language', 'speak', 'english', 'spanish', 'polish'],
+  price: ['ile kosztuje', 'cena', 'cennik', 'koszt', 'ile plac', 'precio', 'cuanto', 'cuesta', 'tarifa', 'price', 'cost', 'how much', 'fee'],
+  hours: ['godzin', 'otwar', 'kiedy pracujesz', 'w nocy', 'weekend', 'horario', 'abierto', 'noche', 'opening', 'hours', 'night', 'open'],
+  data: ['dane', 'danych', 'danymi', 'dany', 'bezpiecz', 'rodo', 'prywatn', 'datos', 'segur', 'privacidad', 'data', 'secur', 'privacy', 'gdpr'],
+  setup: ['wdroz', 'jak dlugo', 'ile trwa', 'zaczac', 'start', 'implement', 'cuanto tarda', 'empezar', 'how long', 'set up', 'setup', 'get started'],
+  contact: ['kontakt', 'gosi', 'zadzwon', 'telefon', 'whatsapp', 'mail', 'contacto', 'llamar', 'contact', 'call', 'phone', 'talk to'],
+  thanks: ['dzieku', 'super', 'gracias', 'genial', 'thank', 'great'],
+};
+const ANS = {
+  pl: {
+    hello: 'Dzień dobry! Jestem przykładowym asystentem my.ai studio. Mogę umówić wizytę, podać cenę albo odpowiedzieć w Twoim języku. O co chcesz zapytać?',
+    services: 'Odpowiadam klientom, umawiam terminy, porządkuję pocztę i faktury. Właściciel otrzymuje codzienne podsumowanie.',
+    ai: 'Piszę stylem firmy i znam jej ofertę. Nietypowe pytania przekazuję właścicielowi.',
+    termin: 'Tak, w piątek wolne są godziny 11:00 i 16:30. Czy mam zarezerwować jedną z nich?',
+    booked: t => `Gotowe! Wizyta jest zarezerwowana na piątek, godz. ${t}. Przypomnienie przyjdzie dzień wcześniej.`,
+    lang: 'W takim, w którym najłatwiej Ci się porozumieć. Rozmawiam po polsku, hiszpańsku, angielsku i w wielu innych językach.',
+    price: 'Cennik znam na pamięć: podaję dokładną cenę wybranej usługi i od razu proponuję wolny termin. Mam sprawdzić, co jest wolne w tym tygodniu?',
+    hours: 'Pracuję całą dobę, 7 dni w tygodniu, także w nocy i w święta. Sprawy, które wymagają człowieka, przekazuję rano właścicielowi.',
+    data: 'Dane są bezpieczne: weryfikacja dwuetapowa, kopie zapasowe i dostęp tylko do niezbędnych informacji.',
+    setup: 'Wystarczy jedna rozmowa, około 15 minut. Resztę przygotowuje Gosia, a pierwsza wersja działa zwykle po tygodniu.',
+    contact: 'Najszybciej przez WhatsApp: zielony przycisk w prawym dolnym rogu. Gosia zwykle odpisuje w ciągu godziny.',
+    thanks: 'Proszę bardzo! Gdyby coś jeszcze było potrzebne, jestem tutaj.',
+    other: 'Dobre pytanie! W prawdziwym wdrożeniu znam całą ofertę firmy. Tutaj jestem wersją demo: zapytaj o termin, cenę, język albo godziny pracy.',
+    greet: 'Dzień dobry! W czym mogę pomóc?',
+    quick: [['Jakie zadania możesz przejąć?', 'services'], ['Czy klient zauważy, że to AI?', 'ai'], ['Macie wolny termin w piątek?', 'termin'], ['W jakim języku możesz mi odpowiedzieć?', 'lang']],
+  },
+  es: {
+    hello: '¡Hola! Soy un asistente de ejemplo de my.ai studio. Puedo reservar una cita, darte un precio o responderte en tu idioma. ¿Qué quieres preguntar?',
+    services: 'Respondo a los clientes, reservo citas, ordeno el correo y las facturas. El propietario recibe un resumen diario.',
+    ai: 'Escribo con el estilo de la empresa y conozco su oferta. Las preguntas poco habituales se las paso al propietario.',
+    termin: 'Sí, el viernes quedan libres las 11:00 y las 16:30. ¿Te reservo una de ellas?',
+    booked: t => `¡Hecho! Tu cita está reservada para el viernes a las ${t}. Te llegará un recordatorio el día antes.`,
+    lang: 'En el que te resulte más cómodo. Hablo polaco, español, inglés y muchos otros idiomas.',
+    price: 'Me sé la lista de precios de memoria: te doy el precio exacto del servicio y te propongo una cita libre. ¿Miro qué hay disponible esta semana?',
+    hours: 'Trabajo las 24 horas, los 7 días de la semana, también de noche y en festivos. Lo que necesita a una persona se lo paso al propietario por la mañana.',
+    data: 'Los datos están seguros: verificación en dos pasos, copias de seguridad y acceso solo a la información necesaria.',
+    setup: 'Basta con una conversación de unos 15 minutos. Gosia prepara el resto y la primera versión suele funcionar en una semana.',
+    contact: 'Lo más rápido es WhatsApp: el botón verde abajo a la derecha. Gosia suele responder en menos de una hora.',
+    thanks: '¡De nada! Si necesitas algo más, aquí estoy.',
+    other: '¡Buena pregunta! En una implementación real conozco toda la oferta de la empresa. Aquí soy una demo: pregúntame por una cita, un precio, el idioma o el horario.',
+    greet: '¡Hola! ¿En qué puedo ayudarte?',
+    quick: [['¿Qué tareas puedes asumir?', 'services'], ['¿Notará el cliente que eres una IA?', 'ai'], ['¿Tenéis hueco el viernes?', 'termin'], ['¿En qué idioma me puedes responder?', 'lang']],
+  },
+  en: {
+    hello: 'Hello! I’m a sample assistant from my.ai studio. I can book an appointment, give you a price or answer in your language. What would you like to ask?',
+    services: 'I answer clients, book appointments, and keep email and invoices in order. The owner gets a daily summary.',
+    ai: 'I write in the company’s style and know its services. Unusual questions go to the owner.',
+    termin: 'Yes, on Friday we have 11:00 and 16:30 free. Shall I book one of them for you?',
+    booked: t => `Done! Your appointment is booked for Friday at ${t}. You’ll get a reminder the day before.`,
+    lang: 'Whichever is easiest for you. I speak Polish, Spanish, English and many other languages.',
+    price: 'I know the price list by heart: I give the exact price of the service and suggest a free slot right away. Shall I check what’s available this week?',
+    hours: 'I work 24/7, including nights and holidays. Anything that needs a human goes to the owner in the morning.',
+    data: 'Your data is safe: two-factor authentication, backups and access only to what is needed.',
+    setup: 'One conversation of about 15 minutes is enough. Gosia prepares the rest, and the first version usually runs within a week.',
+    contact: 'The quickest way is WhatsApp: the green button in the bottom right corner. Gosia usually replies within an hour.',
+    thanks: 'You’re welcome! If you need anything else, I’m here.',
+    other: 'Good question! In a real setup I know the company’s full offer. Here I’m a demo: ask me about an appointment, a price, languages or opening hours.',
+    greet: 'Hello! How can I help you?',
+    quick: [['What tasks can you take over?', 'services'], ['Will clients notice you are AI?', 'ai'], ['Do you have a free slot on Friday?', 'termin'], ['Which language can you answer in?', 'lang']],
+  },
+};
+const YES = ['tak', 'poprosz', 'prosze', 'pierwsz', 'drug', 'dobrze', 'si', 'vale', 'claro', 'primera', 'segunda', 'yes', 'sure', 'please', 'first', 'second', 'ok', '11', '16'];
+const LATE = ['16', 'drug', 'segunda', 'second', 'pozn', 'tarde', 'later', 'afternoon'];
+
+/* ===================================================================== */
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/[¿?¡!.,;:„”“"«»]/g, ' ').replace(/\s+/g, ' ').trim();
+const has = (q, k) => k.includes(' ') ? (' ' + q + ' ').includes(' ' + k) : q.split(' ').some(w => w.startsWith(k));
+let lang = 'pl';
+try { const u = new URLSearchParams(location.search).get('lang'), s = localStorage.getItem('lang'); lang = T[u] ? u : T[s] ? s : 'pl'; } catch (e) {}
+const t = k => T[lang][k];
+
+/* --- tło ze świecącymi punktami --- */
+const c = document.getElementById('plankton'), x = c.getContext('2d'); let W, H, mx = -999, my = -999;
+function rs() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+rs(); addEventListener('resize', rs);
+const P = Array.from({ length: innerWidth < 700 ? 70 : 150 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: .6 + Math.random() * 1.8, s: .1 + Math.random() * .35, ph: Math.random() * 6, c: Math.random() < .7 ? '63,245,225' : '138,125,255' }));
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+(function f(tm) {
+  requestAnimationFrame(f); x.clearRect(0, 0, W, H);
+  for (const p of P) {
+    p.y -= p.s; p.x += Math.sin(tm / 2000 + p.ph) * .3;
+    const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1; if (d < 120) { p.x += dx / d * 2; p.y += dy / d * 2; }
+    if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+    const a = .59 * (.5 + .5 * Math.sin(tm / 700 + p.ph)) + (d < 160 ? .6 : 0);
+    x.fillStyle = `rgba(${p.c},${Math.min(1, a)})`; x.shadowColor = `rgb(${p.c})`; x.shadowBlur = 5.6;
+    x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
   }
-  const res = document.getElementById('res'), niche = document.getElementById('niche'), pop = document.getElementById('pop');
-  let chosen = new Set(), curList = [], curName = '';
-  function render(q) {
-    chosen.clear();
-    if (norm(q).length < 3) { res.innerHTML = ''; curList = []; return; }
-    const b = match(q);
-    curList = b ? b.i : BASE; curName = b ? b.n : q.trim();
-    const hrs = curList.reduce((a, x) => a + x[3], 0);
-    res.innerHTML = (b ? '' : `<div class="miss">Nie mam jeszcze gotowej listy dla <b>„${q.trim().replace(/[<>&]/g, '')}”</b>. Te rzeczy działają w każdej firmie, a resztę dopasuję po krótkiej rozmowie.</div>`) +
-      `<div class="rhead"><div><h3>${b ? b.n : 'Dla każdej firmy'}</h3><p>Kliknij, żeby zaznaczyć to, co Ci się przyda.</p></div><div class="total"><b>~${hrs} h</b><small>tygodniowo możesz odzyskać</small></div></div>
-       <div class="ideas">${curList.map((x, j) => `<button class="idea" data-j="${j}" style="animation-delay:${j * 70}ms"><span class="e">${x[0]}</span><span><h4>${x[1]}</h4><p>${x[2]}</p><span class="h">⏱ ok. ${x[3]} h tygodniowo</span></span><span class="ck"></span></button>`).join('')}</div>
-       <div class="rfoot"><p id="selp">Zaznacz pomysły, a przygotuję dla Ciebie konkretną propozycję.</p><a class="btn full" id="send" href="#">Poproś o propozycję</a></div>`;
-    res.querySelectorAll('.idea').forEach(el => el.onclick = () => { const j = +el.dataset.j; chosen.has(j) ? chosen.delete(j) : chosen.add(j); el.classList.toggle('on'); el.querySelector('.ck').textContent = chosen.has(j) ? '✓' : ''; upd(); });
-    upd();
-  }
-  function upd() {
-    const sel = [...chosen].sort().map(j => curList[j]), h = sel.reduce((a, x) => a + x[3], 0);
-    document.getElementById('selp').innerHTML = sel.length ? `Wybrane: <b>${sel.length}</b> · razem ok. <b>${h} h</b> tygodniowo` : 'Zaznacz pomysły, a przygotuję dla Ciebie konkretną propozycję.';
-    const body = `Cześć Gosiu!\n\nMoja branża: ${curName}\n\n` + (sel.length ? 'Interesuje mnie:\n' + sel.map(x => '- ' + x[1]).join('\n') : 'Chcę porozmawiać o tym, co możesz zrobić w mojej firmie.') + '\n\nPozdrawiam,\n';
-    document.getElementById('send').href = 'mailto:kontakt@myaistudio.pl?subject=' + encodeURIComponent('Propozycja dla mojej firmy: ' + curName) + '&body=' + encodeURIComponent(body);
-  }
-  let tm; niche.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { render(niche.value); pop.querySelectorAll('button').forEach(x => x.classList.remove('on')); }, 280); });
-  ['salon beauty', 'gabinet', 'restauracja', 'sklep online', 'warsztat', 'biuro', 'remonty', 'fitness', 'wynajem', 'freelancer'].forEach(t => {
-    const b = document.createElement('button'); b.textContent = t; pop.appendChild(b);
-    b.onclick = () => { niche.value = t; render(t); pop.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+})(0);
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(l => io.observe(l));
+
+/* --- logo my.ai ze świecących punktów (kursor je rozgania) --- */
+Czasteczki(document.getElementById('logo'), {
+  count: 2600, gap: 4, size: 1, dot: 1.8, auto: false, glow: true, crisp: true, start: 'bottom', spring: .016, damping: .88,
+  colors: ['#3ff5e1', '#b9fff6', '#8a7dff'],
+  shapes: [{ text: 'my.ai', font: 'Sora', maxW: .96 }],
+});
+
+/* --- wyszukiwarka branży --- */
+function match(q) {
+  q = norm(q); if (q.length < 3) return null;
+  let best = null, score = 0;
+  BR.forEach(b => { const s = b.k.reduce((a, k) => a + (q.includes(k) ? k.length + 10 : k.includes(q) ? q.length : 0), 0); if (s > score) { score = s; best = b; } });
+  return best;
+}
+const itemsOf = b => lang === 'pl' ? (b ? b.i : BASE) : (b ? b.i.map((x, j) => [x[0], b[lang][1][j][0], b[lang][1][j][1], x[3]]) : BASE.map((x, j) => [x[0], BASE_T[lang][j][0], BASE_T[lang][j][1], x[3]]));
+const nameOf = b => lang === 'pl' ? b.n : b[lang][0];
+const res = document.getElementById('res'), niche = document.getElementById('niche'), pop = document.getElementById('pop');
+let chosen = new Set(), curList = [], curName = '';
+function render(q, keep) {
+  if (!keep) chosen.clear();
+  if (norm(q).length < 3) { res.innerHTML = ''; curList = []; return; }
+  const b = match(q), safe = q.trim().replace(/[<>&"]/g, '');
+  curList = itemsOf(b); curName = b ? nameOf(b) : safe;
+  const hrs = curList.reduce((a, x) => a + x[3], 0);
+  res.innerHTML = (b ? '' : `<div class="miss">${t('miss')(safe)}</div>`) +
+    `<div class="rhead"><div><h3>${b ? nameOf(b) : t('any')}</h3><p>${t('tick')}</p></div><div class="total"><b>~${hrs} h</b><small>${t('save')}</small></div></div>
+     <div class="ideas">${curList.map((x, j) => `<button class="idea${chosen.has(j) ? ' on' : ''}" data-j="${j}" style="animation-delay:${j * 70}ms"><span class="e">${x[0]}</span><span><h4>${x[1]}</h4><p>${x[2]}</p><span class="h">${t('perW')(x[3])}</span></span><span class="ck">${chosen.has(j) ? '✓' : ''}</span></button>`).join('')}</div>
+     <div class="rfoot"><p id="selp"></p><a class="btn full" id="send" href="#">${t('ask')}</a></div>`;
+  res.querySelectorAll('.idea').forEach(el => el.onclick = () => { const j = +el.dataset.j; chosen.has(j) ? chosen.delete(j) : chosen.add(j); el.classList.toggle('on'); el.querySelector('.ck').textContent = chosen.has(j) ? '✓' : ''; upd(); });
+  upd();
+}
+function upd() {
+  const sel = [...chosen].sort().map(j => curList[j]), h = sel.reduce((a, x) => a + x[3], 0);
+  document.getElementById('selp').innerHTML = sel.length ? t('sel')(sel.length, h) : t('selNone');
+  const body = `${t('mailHi')}\n\n${t('mailInd')}${curName}\n\n` + (sel.length ? t('mailWant') + '\n' + sel.map(x => '- ' + x[1]).join('\n') : t('mailNone')) + `\n\n${t('mailBye')}\n`;
+  document.getElementById('send').href = 'mailto:' + KONTAKT.mail + '?subject=' + encodeURIComponent(t('mailSubj') + curName) + '&body=' + encodeURIComponent(body);
+}
+let tmr; niche.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { render(niche.value); pop.querySelectorAll('button').forEach(b => b.classList.remove('on')); }, 280); });
+function chips() {
+  pop.innerHTML = '';
+  t('chips').forEach(ch => {
+    const b = document.createElement('button'); b.textContent = ch; pop.appendChild(b);
+    b.onclick = () => { niche.value = ch; render(ch); pop.querySelectorAll('button').forEach(z => z.classList.toggle('on', z === b)); };
   });
+}
 
-  // logo my.ai układa się ze świecących punktów (jak pokaz dronów); kursor je rozgania
-  Czasteczki(document.getElementById('logo'), {
-    count: 2600, gap: 4, size: 1, dot: 1.8, auto: false, glow: true, crisp: true, start: 'bottom', spring: .016, damping: .88,
-    colors: ['#3ff5e1', '#b9fff6', '#8a7dff'],
-    shapes: [{ text: 'my.ai', font: 'Sora', maxW: .96 }],
-  });
+/* --- kontakt: tu wpisz swój numer (tylko cyfry, z kierunkowym, bez +) --- */
+const KONTAKT = { tel: '48000000000', mail: 'kontakt@myaistudio.pl' };
+const waLink = s => 'https://wa.me/' + KONTAKT.tel + (s ? '?text=' + encodeURIComponent(s) : '');
+document.querySelectorAll('[data-k="tel"]').forEach(a => a.href = 'tel:+' + KONTAKT.tel);
+document.querySelectorAll('[data-k="mail"]').forEach(a => a.href = 'mailto:' + KONTAKT.mail);
+const waPop = document.getElementById('waPop'), waIn = document.getElementById('waIn'), waSend = document.getElementById('waSend');
+const setSend = () => waSend.href = waLink(waIn.value.trim()); waIn.addEventListener('input', setSend);
+function waOpen(v) { waPop.classList.toggle('open', v); document.getElementById('waDot').style.display = 'none'; try { sessionStorage.setItem('waSeen', '1'); } catch (e) {} }
+document.getElementById('waFab').onclick = () => waOpen(!waPop.classList.contains('open'));
+document.getElementById('waX').onclick = () => waOpen(false);
+let seen = false; try { seen = sessionStorage.getItem('waSeen') === '1'; } catch (e) {}
+// okienko otwiera się samo po 10 s (raz na wizytę), ale nie wtedy, gdy ktoś rozmawia z asystentem
+let chatVis = false, chatUsed = false;
+new IntersectionObserver(es => { chatVis = es[0].isIntersecting; }, { threshold: .2 }).observe(document.getElementById('czat'));
+function autoWa() { if (seen || chatUsed || waPop.classList.contains('open')) return; if (chatVis) { setTimeout(autoWa, 4000); return; } waOpen(true); }
+setTimeout(autoWa, 10000);
 
-  // ===== KONTAKT: tu wpisz swój numer (tylko cyfry, z kierunkowym, bez +) =====
-  const KONTAKT = { tel: '48000000000', mail: 'kontakt@myaistudio.pl' };
-  const waLink = t => 'https://wa.me/' + KONTAKT.tel + (t ? '?text=' + encodeURIComponent(t) : '');
-  document.querySelectorAll('[data-k="wa"]').forEach(a => a.href = waLink('Dzień dobry, chcę porozmawiać o asystencie AI dla mojej firmy.'));
-  document.querySelectorAll('[data-k="tel"]').forEach(a => a.href = 'tel:+' + KONTAKT.tel);
-  document.querySelectorAll('[data-k="mail"]').forEach(a => a.href = 'mailto:' + KONTAKT.mail);
-  const waPop = document.getElementById('waPop'), waIn = document.getElementById('waIn'), waSend = document.getElementById('waSend');
-  const setSend = () => waSend.href = waLink(waIn.value.trim()); setSend(); waIn.addEventListener('input', setSend);
-  function waOpen(v) { waPop.classList.toggle('open', v); document.getElementById('waDot').style.display = 'none'; try { sessionStorage.setItem('waSeen', '1'); } catch (e) {} }
-  document.getElementById('waFab').onclick = () => waOpen(!waPop.classList.contains('open'));
-  document.getElementById('waX').onclick = () => waOpen(false);
-  // okienko otwiera się samo po 8 s, raz na wizytę
-  let seen = false; try { seen = sessionStorage.getItem('waSeen') === '1'; } catch (e) {}
-  if (!seen) setTimeout(() => { if (!waPop.classList.contains('open')) waOpen(true); }, 8000);
+/* --- wątpliwości (karty z odpowiedziami) --- */
+function fears() {
+  document.getElementById('fears').innerHTML = t('fears').map((f, k) => `<div class="fear" tabindex="0"><div class="q"><div class="e">0${k + 1}</div><h3>${f[0]}</h3></div><div class="a"><b>${f[1]}</b><p>${f[2]}</p></div><small>${t('fShow')}</small></div>`).join('');
+  document.querySelectorAll('.fear').forEach(el => { el.onclick = () => el.classList.toggle('open'); el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.classList.toggle('open'); } }; });
+}
 
-  // typografia: krótkie słowa (w, i, z, a, o, u) nie zostają same na końcu linii
-  function sieroty(root) {
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    for (let n; (n = w.nextNode());) n.nodeValue = n.nodeValue.replace(/(^|[\s(„])([aiouwzAIOUWZ]|na|do|od|po|we|ze|że|nie)\s+/g, '$1$2\u00a0');
-  }
-  sieroty(document.body);
-  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => sieroty(n.nodeType === 1 ? n : n.parentNode)))).observe(document.body, { childList: true, subtree: true });
+/* =====================================================================
+   4) CZAT Z ASYSTENTEM: pisanie + mikrofon + odpowiedź kobiecym głosem
+   ===================================================================== */
+const msgs = document.getElementById('msgs'), qs = document.getElementById('qs'), askIn = document.getElementById('askIn'), phone = document.getElementById('phone'), av = document.getElementById('av');
+let ctx = '', voiceOn = true, busy = false;
+function add(who, html) { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+function intent(q) {
+  q = norm(q);
+  if ((ctx === 'termin' || ctx === 'price') && YES.some(k => has(q, k))) return ctx === 'termin' ? 'booked' : 'termin';
+  let best = 'other', sc = 0;
+  for (const [name, keys] of Object.entries(INTENTS)) { const s = keys.reduce((a, k) => a + (has(q, k) ? k.length : 0), 0); if (s > sc) { sc = s; best = name; } }
+  return best;
+}
+function reply(q, forced) {
+  chatUsed = true;
+  const it = forced || intent(q), A = ANS[lang];
+  let a = it === 'booked' ? A.booked(LATE.some(k => has(norm(q), k)) ? '16:30' : '11:00') : A[it];
+  ctx = it === 'termin' || it === 'price' ? it : '';
+  add('me', q.replace(/[<>&]/g, ''));
+  const el = add('ai', '<span class="dots"><span></span><span></span><span></span></span>');
+  setTimeout(() => { el.textContent = a; msgs.scrollTop = msgs.scrollHeight; speak(a); }, 900);
+}
+function chatReset() {
+  msgs.innerHTML = ''; ctx = ''; add('ai', ANS[lang].greet);
+  qs.innerHTML = ''; ANS[lang].quick.forEach(([q, it]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => reply(q, it); qs.appendChild(b); });
+}
+document.getElementById('ask').onsubmit = e => { e.preventDefault(); const q = askIn.value.trim(); if (q) { reply(q); askIn.value = ''; } };
 
-  // czat
-  const QA = [
-    ['Jakie zadania możesz przejąć?', 'Odpowiadam klientom, umawiam terminy, porządkuję pocztę i faktury. Właściciel otrzymuje codzienne podsumowanie.'],
-    ['Czy klient zauważy, że to AI?', 'Piszę stylem firmy i znam jej ofertę. Nietypowe pytania przekazuję właścicielowi.'],
-    ['Macie wolny termin w piątek?', 'Tak, w piątek wolne są godziny 11:00 i 16:30. Czy mam zarezerwować jedną z nich?'],
-    ['W jakim języku możesz mi odpowiedzieć?', 'W takim, w którym najłatwiej Ci się porozumieć. Rozmawiam po polsku, hiszpańsku, angielsku i w wielu innych językach.'],
-  ];
-  const msgs = document.getElementById('msgs'), qs = document.getElementById('qs');
-  function add(who, html) { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
-  QA.forEach(([q, a]) => {
-    const b = document.createElement('button'); b.textContent = q; qs.appendChild(b);
-    b.onclick = () => { b.disabled = true; add('me', q); const t = add('ai', '<span class="dots"><span></span><span></span><span></span></span>'); setTimeout(() => { t.innerHTML = a; msgs.scrollTop = msgs.scrollHeight; }, 1100); };
-  });
-  document.querySelectorAll('.fear').forEach(f => f.onclick = () => f.classList.toggle('open'));
+/* głos: wybieramy kobiecy głos w danym języku (np. Zofia, Paulina, Elvira, Jenny, Sonia…) */
+const SAY = { pl: 'pl-PL', es: 'es-ES', en: 'en-GB' };
+const FEMALE = /zofia|paulina|agnieszka|ewa|maja|natalia|zosia|elvira|helena|laura|dalia|ximena|sabina|monica|mónica|lucia|lucía|elena|paloma|esperanza|abril|vera|irene|jenny|aria|sonia|libby|maisie|zira|hazel|susan|samantha|emma|ava|michelle|serena|kate|female|kobiet|mujer|natasha|clara|sara/i;
+const MALE = /marek|jacek|adam|krzysztof|pablo|alvaro|álvaro|jorge|raul|raúl|dario|darío|guy|david|mark|ryan|christopher|eric|andrew|brian|george|thomas|daniel|male|hombre|mężczy|arnau|gerardo|tristan|liam|roger|steffan/i;
+let voices = [];
+const loadV = () => { try { voices = speechSynthesis.getVoices(); } catch (e) {} };
+if ('speechSynthesis' in window) { loadV(); speechSynthesis.onvoiceschanged = loadV; }
+function pickVoice(l) {
+  const code = SAY[l].slice(0, 2), all = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(code));
+  const rank = v => (FEMALE.test(v.name) ? 10 : 0) - (MALE.test(v.name) ? 20 : 0) + (/natural|online|neural/i.test(v.name) ? 3 : 0) + (v.lang === SAY[l] ? 1 : 0);
+  return all.sort((a, b) => rank(b) - rank(a))[0];
+}
+function speak(text) {
+  if (!voiceOn || !('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{N}\s.,:;!?¿¡'’()\-/%€]/gu, ''));
+    const v = pickVoice(lang); if (v) u.voice = v;
+    u.lang = v ? v.lang : SAY[lang]; u.rate = 1; u.pitch = v ? 1 : 1.2;
+    u.onstart = () => { phone.classList.add('speaking'); av.classList.add('talk'); };
+    u.onend = u.onerror = () => { phone.classList.remove('speaking'); av.classList.remove('talk'); };
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const vol = document.getElementById('vol');
+vol.onclick = () => { voiceOn = !voiceOn; vol.setAttribute('aria-pressed', voiceOn); vol.querySelector('.w').style.display = voiceOn ? '' : 'none'; vol.querySelector('.x').style.display = voiceOn ? 'none' : ''; if (!voiceOn) try { speechSynthesis.cancel(); } catch (e) {} };
+
+/* mikrofon: rozpoznawanie mowy w przeglądarce (Chrome / Edge) */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = document.getElementById('mic');
+let rec = null, heard = '';
+if (!SR) mic.classList.add('off');
+mic.onclick = () => {
+  chatUsed = true;
+  if (!SR) { add('sys', t('micNo')); return; }
+  if (rec) { rec.stop(); return; }
+  try { speechSynthesis.cancel(); } catch (e) {}
+  rec = new SR(); rec.lang = SAY[lang]; rec.interimResults = true; rec.maxAlternatives = 1; heard = '';
+  rec.onstart = () => { mic.classList.add('on'); askIn.placeholder = t('listen'); };
+  rec.onresult = e => { heard = [...e.results].map(r => r[0].transcript).join(' '); askIn.value = heard; };
+  rec.onerror = e => { add('sys', e.error === 'not-allowed' || e.error === 'service-not-allowed' ? t('micDeny') : t('micErr')); };
+  rec.onend = () => { mic.classList.remove('on'); askIn.placeholder = t('aPh'); rec = null; if (heard.trim()) { reply(heard.trim()); askIn.value = ''; } };
+  rec.start();
+};
+
+/* =====================================================================
+   5) ZMIANA JĘZYKA
+   ===================================================================== */
+function applyLang(l, anim) {
+  lang = l; try { localStorage.setItem('lang', l); } catch (e) {}
+  const go = () => {
+    document.documentElement.lang = l; document.title = t('title');
+    document.querySelectorAll('[data-i]').forEach(el => { const v = T[l][el.dataset.i]; if (typeof v === 'string') el.innerHTML = v; });
+    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    niche.placeholder = t('bPh'); niche.setAttribute('aria-label', t('bAria')); askIn.placeholder = t('aPh');
+    waIn.value = t('wText'); setSend();
+    document.querySelectorAll('[data-k="wa"]').forEach(a => a.href = waLink(t('wText')));
+    chips(); fears(); chatReset();
+    if (niche.value) { pop.querySelectorAll('button').forEach(z => z.classList.remove('on')); render(niche.value, true); }
+    sieroty(document.body); document.body.classList.remove('swap');
+  };
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (anim) { document.body.classList.add('swap'); setTimeout(go, 220); } else go();
+}
+document.querySelectorAll('.langs button').forEach(b => b.onclick = () => { if (b.dataset.l !== lang) applyLang(b.dataset.l, true); });
+
+/* typografia: krótkie słowa (w, i, z, a, o, u…) nie zostają same na końcu linii */
+function sieroty(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode && /SCRIPT|STYLE|TEXTAREA/.test(n.parentNode.nodeName) ? 2 : 1 });
+  for (let n; (n = w.nextNode());) { const v = n.nodeValue.replace(/(^|[\s(„«“])([aiouwzyeAIOUWZYE]|na|do|od|po|we|ze|że|nie|el|la|de|en|un|to|of|an)\s+/g, '$1$2 '); if (v !== n.nodeValue) n.nodeValue = v; }
+}
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.parentNode && sieroty(n.nodeType === 1 ? n : n.parentNode)))).observe(document.querySelector('main'), { childList: true, subtree: true });
+
+applyLang(lang, false);
 </script>
 </body>
 </html>
